@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLouise · Couture & customisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Mêmes tokens que le portfolio */
+:root{
+  --violet:#53216A; --violet-dark:#2b1238; --red:#B00000;
+  --bg:#d8d8d8; --panel:rgba(255,255,255,.72); --panel-hover:rgba(255,255,255,.95);
+  --text:rgba(20,20,20,.92); --muted:rgba(20,20,20,.64); --grid:rgba(255,255,255,.35);
+  --accent:var(--violet); --on-accent:#fff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1a2e; --panel:rgba(43,18,56,.6); --panel-hover:rgba(83,33,106,.75);
+    --text:rgba(255,255,255,.92); --muted:rgba(255,255,255,.62); --grid:rgba(255,255,255,.05);
+    --accent:#b48ad0; --on-accent:#1a1a2e; --red:#e05252;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:300 1.05rem/1.7 Roboto,sans-serif;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.4),transparent 40%,rgba(83,33,106,.12)),
+    repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 108px),
+    repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 84px);
+  background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(83,33,106,.38)}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+
+header{padding:3rem 0 1.5rem}
+h1{font:400 clamp(3rem,10vw,6.5rem)/1 "Trajan Pro",Cinzel,serif;letter-spacing:clamp(.16rem,.68vw,.68rem);text-transform:uppercase}
+h1:hover{text-shadow:2px 0 rgba(64,224,208,.45),-2px 0 rgba(255,0,0,.38)}
+.tagline{font-size:clamp(1.1rem,2.5vw,1.35rem);color:var(--muted);margin:.75rem 0 1.5rem;letter-spacing:.03em}
+
+/* Le fil : une surpiqûre violette */
+.seam{border:0;border-top:2px dashed var(--accent);opacity:.55;width:6rem;margin:0 0 2rem}
+
+/* Boutons façon menu Animus */
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{display:block;padding:.75rem 1.1rem;background:var(--panel);border-left:4px solid transparent;
+  font-weight:500;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:var(--panel-hover);border-left-color:var(--accent);transform:translateX(3px)}
+.btn.primary{background:var(--violet);color:#fff;border-left-color:rgba(255,255,255,.4)}
+.btn.primary:hover{background:var(--violet-dark)}
+
+section{padding:2.5rem 0 4rem}
+h2{font:400 1.9rem/1.2 "Trajan Pro",Cinzel,serif;letter-spacing:.2rem;text-transform:uppercase;margin-bottom:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:2rem}
+.piece{background:var(--panel);padding:.75rem;border-left:4px solid var(--accent);backdrop-filter:blur(6px)}
+.piece.vendue{border-left-color:var(--red)}
+.photo{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;background:rgba(83,33,106,.15);
+  outline:1px dashed var(--accent);outline-offset:-8px}
+.piece.vendue .photo{filter:grayscale(.7)}
+.info{padding:1rem .25rem .25rem}
+.info h3{font-weight:500;font-size:1.1rem;letter-spacing:.02em}
+.meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:.15rem 0 1rem}
+.piece.vendue .meta{color:var(--red)}
+.piece .btn{text-align:center;background:transparent;border:1px solid var(--accent);border-left-width:4px}
+.piece .btn.primary{background:var(--violet);border-color:var(--violet)}
+
+.surmesure{max-width:40rem}
+.surmesure dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem;margin:2rem 0 2.5rem;
+  background:var(--panel);padding:1.5rem;border-left:4px solid var(--accent)}
+.surmesure dt{font-weight:500;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.2rem}
+.surmesure .btn{max-width:22rem}
+
+footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;letter-spacing:.03em}
+footer a{border-bottom:1px solid var(--accent)}
+
+/* Fond calme derrière les produits */
+#pieces{position:relative}
+#pieces::before{content:"";position:absolute;inset:0 -100vw;background:var(--bg);z-index:-1;opacity:.85}
+.piece{cursor:pointer}
+.piece:hover .photo{outline-style:solid}
+.taille{text-transform:none;letter-spacing:0;font-size:.95rem}
+
+/* Fiche produit */
+dialog{border:0;padding:0;max-width:min(60rem,94vw);width:100%;background:var(--bg);color:var(--text);border-left:4px solid var(--accent)}
+dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
+.fiche{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;padding:1.5rem}
+@media (max-width:700px){.fiche{grid-template-columns:1fr}}
+.fiche .main{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;background:rgba(83,33,106,.15)}
+.thumbs{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.thumbs button{width:4rem;aspect-ratio:4/5;padding:0;border:2px solid transparent;background:rgba(83,33,106,.15) center/cover;cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--accent)}
+.fiche h3{font:400 1.6rem/1.2 "Trajan Pro",Cinzel,serif;letter-spacing:.1rem;text-transform:uppercase}
+.fiche .prix{font-size:1.3rem;font-weight:500;margin:.4rem 0 1.25rem}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin-bottom:1.5rem}
+.fiche dt{font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.2rem}
+.fermer{position:absolute;top:.5rem;right:.75rem;background:none;border:0;font-size:1.8rem;color:var(--text);cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>CLouise</h1>
+    <p class="tagline">Couture & customisation. Mon univers ou le tien.</p>
+    <hr class="seam">
+    <div class="actions">
+      <a class="btn primary" href="#pieces">Voir les pièces</a>
+      <a class="btn" id="dm-header" href="#">Commander sur mesure</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="pieces">
+    <h2>Pièces uniques</h2>
+    <hr class="seam">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="surmesure" id="sur-mesure">
+    <h2>Sur mesure</h2>
+    <hr class="seam">
+    <p>Tu as une idée, une envie, un vêtement à transformer ? On en parle, et je te propose une création à tes mesures, dans ton style ou dans le mien.</p>
+    <dl>
+      <dt>Échange</dt><dd>Tes envies, tes mesures, le choix du tissu</dd>
+      <dt>Délai</dt><dd>2 à 4 semaines selon la pièce</dd>
+      <dt>Tarif</dt><dd>À partir de 60 €, devis selon le projet</dd>
+      <dt>Acompte</dt><dd>Demandé si je fournis le tissu, pour lancer l’achat. Il n’est plus remboursable une fois le tissu acheté.</dd>
+    </dl>
+    <a class="btn primary" id="dm-bottom" href="#">Écris-moi sur Instagram</a>
+  </section>
+</div>
+
+<dialog id="fiche"><button class="fermer" aria-label="Fermer">×</button><div class="fiche" id="fiche-contenu"></div></dialog>
+
+<footer class="wrap">Créations faites main par Louisiane, <a href="https://www.instagram.com/clouisegzb/">@clouisegzb</a></footer>
+
+<script>
+/* ============================================================
+   TES RÉGLAGES : modifie seulement cette partie
+   ============================================================ */
+const INSTAGRAM = "clouisegzb";
+
+/* Les pièces ne sont plus ici : elles vivent dans pieces.json,
+   que tu modifies depuis ton téléphone avec admin.html.
+   Rappel des champs, pour mémoire :
+   statut  : "disponible" ou "vendue"
+   photos  : liste de chemins (la première sert de couverture), ex. ["images/veste-1.jpg","images/veste-dos.jpg"]
+   mesures : mesures à plat, en texte libre
+   favoris : nombre de favoris sur l'annonce Vinted (à mettre à jour à la main).
+             Les pièces sont affichées de la plus aimée à la moins aimée, les vendues à la fin.
+   vinted  : lien de l'annonce précise (seulement si disponible) */
+
+/* ============================================================ */
+
+const dm = `https://ig.me/m/${INSTAGRAM}`;
+document.getElementById("dm-header").href = dm;
+document.getElementById("dm-bottom").href = dm;
+
+const cta = p => p.statut === "vendue"
+  ? `<a class="btn" href="${dm}">La commander sur mesure</a>`
+  : `<a class="btn primary" href="${p.vinted}" target="_blank" rel="noopener">Acheter sur Vinted</a>`;
+const visuel = (src, cls, alt) => src
+  ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy">`
+  : `<div class="${cls}" role="img" aria-label="${alt}"></div>`;
+
+const grid = document.getElementById("grid");
+const dialog = document.getElementById("fiche");
+const contenu = document.getElementById("fiche-contenu");
+
+function afficher(PIECES){
+[...PIECES]
+  .sort((a, b) => (a.statut === "vendue") - (b.statut === "vendue") || (b.favoris || 0) - (a.favoris || 0))
+  .forEach(p => {
+  const vendue = p.statut === "vendue";
+  const card = document.createElement("article");
+  card.className = "piece" + (vendue ? " vendue" : "");
+  card.tabIndex = 0;
+  card.innerHTML = `${visuel(p.photos[0], "photo", p.nom)}
+    <div class="info">
+      <h3>${p.nom}</h3>
+      <p class="meta">${vendue ? "Vendue" : p.prix} · <span class="taille">Taille ${p.taille}</span></p>
+      ${cta(p)}
+    </div>`;
+  card.addEventListener("click", ev => { if (!ev.target.closest("a")) ouvrir(p); });
+  card.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target === card) ouvrir(p); });
+  grid.appendChild(card);
+});
+}
+
+fetch("pieces.json", { cache:"no-store" })
+  .then(r => r.json())
+  .then(d => afficher(d.pieces || []))
+  .catch(() => { grid.textContent = "Les pièces n’ont pas pu être chargées."; });
+
+function ouvrir(p){
+  const vendue = p.statut === "vendue";
+  const lignes = [["Taille", p.taille], ["Mesures", p.mesures], ["Matière", p.matiere], ["Entretien", p.entretien]]
+    .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const vignettes = p.photos.length > 1
+    ? `<div class="thumbs">${p.photos.map((src, i) =>
+        `<button style="background-image:url('${src}')" aria-label="Photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div>` : "";
+  contenu.innerHTML = `<div>${visuel(p.photos[0], "main", p.nom)}${vignettes}</div>
+    <div>
+      <h3>${p.nom}</h3>
+      <p class="prix">${vendue ? "Vendue · disponible sur commande" : p.prix}</p>
+      <dl>${lignes}</dl>
+      ${cta(p)}
+    </div>`;
+  contenu.querySelectorAll(".thumbs button").forEach((b, i) => b.addEventListener("click", () => {
+    contenu.querySelector(".main").src = p.photos[i];
+    contenu.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-current", x === b));
+  }));
+  dialog.showModal();
+}
+dialog.querySelector(".fermer").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", ev => { if (ev.target === dialog) dialog.close(); });
+</script>
+</body>
+</html>

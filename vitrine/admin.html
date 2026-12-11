@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Vitrine CLouise</title>
+<style>
+:root{
+  --violet:#53216A; --violet-dark:#2b1238; --red:#B00000;
+  --bg:#d8d8d8; --panel:rgba(255,255,255,.8); --text:rgba(20,20,20,.92); --muted:rgba(20,20,20,.64);
+  --accent:var(--violet); --field:#fff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1a1a2e; --panel:rgba(43,18,56,.65); --text:rgba(255,255,255,.92); --muted:rgba(255,255,255,.62);
+    --accent:#b48ad0; --field:rgba(255,255,255,.08); --red:#e05252; color-scheme:dark}
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.5 Roboto,system-ui,sans-serif;padding:1rem 1rem 4rem}
+main{max-width:34rem;margin:0 auto}
+h1{font:400 1.5rem/1.2 "Trajan Pro",Cinzel,Georgia,serif;letter-spacing:.15rem;text-transform:uppercase;margin:1rem 0}
+h2{font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+section,details{background:var(--panel);border-left:4px solid var(--accent);padding:1rem;margin-bottom:1rem}
+summary{cursor:pointer;font-weight:500}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.75rem 0 .2rem}
+input,textarea,select{width:100%;padding:.7rem;font:inherit;color:var(--text);background:var(--field);border:1px solid rgba(83,33,106,.35);border-radius:0}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+button{font:500 .9rem/1 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.9rem 1.1rem;border:1px solid var(--accent);
+  background:transparent;color:var(--text);cursor:pointer}
+button.primary{background:var(--violet);border-color:var(--violet);color:#fff;width:100%;margin-top:1.25rem}
+button:disabled{opacity:.5}
+.apercu{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.apercu img{width:4.5rem;aspect-ratio:4/5;object-fit:cover}
+#statut{position:sticky;bottom:.5rem;padding:.75rem 1rem;background:var(--violet-dark);color:#fff;margin-top:1rem;display:none}
+#statut.erreur{background:var(--red)}
+.piece{display:grid;grid-template-columns:4rem 1fr;gap:.75rem;padding:.75rem 0;border-top:1px solid rgba(83,33,106,.2)}
+.piece:first-of-type{border-top:0}
+.piece .vignette{width:4rem;aspect-ratio:4/5;background:rgba(83,33,106,.2) center/cover}
+.piece b{display:block}
+.piece small{color:var(--muted)}
+.piece .actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+.piece .actions input{width:4.5rem;padding:.5rem}
+.piece .actions button{padding:.55rem .7rem;font-size:.75rem}
+.vendue-tag{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ma vitrine</h1>
+
+  <details id="reglages">
+    <summary>Réglages GitHub</summary>
+    <label for="token">Jeton d’accès (reste uniquement sur ce téléphone)</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div class="row">
+      <div><label for="owner">Compte</label><input id="owner" value="CLouiseGZB"></div>
+      <div><label for="repo">Dépôt</label><input id="repo" value="CLouiseGZB.github.io"></div>
+    </div>
+    <label for="dir">Dossier de la vitrine</label>
+    <input id="dir" value="vitrine">
+    <button class="primary" id="enregistrer-reglages" type="button">Enregistrer et charger</button>
+  </details>
+
+  <section>
+    <h2>Ajouter une pièce</h2>
+    <label for="photos">Photos (appareil photo ou galerie)</label>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <div class="apercu" id="apercu"></div>
+
+    <label for="nom">Nom</label><input id="nom" placeholder="Veste customisée brodée">
+    <div class="row">
+      <div><label for="prix">Prix</label><input id="prix" placeholder="85 €"></div>
+      <div><label for="taille">Taille</label><input id="taille" placeholder="M"></div>
+    </div>
+    <label for="mesures">Mesures à plat</label><input id="mesures" placeholder="Poitrine 52 cm, longueur 64 cm">
+    <label for="matiere">Matière</label><input id="matiere" placeholder="Denim 100 % coton">
+    <label for="entretien">Entretien</label><input id="entretien" placeholder="Lavage à 30 °C">
+    <label for="vinted">Lien de l’annonce Vinted</label><input id="vinted" type="url" inputmode="url" placeholder="https://www.vinted.fr/items/…">
+    <label for="favoris">Favoris sur Vinted</label><input id="favoris" type="number" inputmode="numeric" min="0" value="0">
+    <button class="primary" id="ajouter" type="button">Ajouter à la vitrine</button>
+  </section>
+
+  <section>
+    <h2>Mes pièces</h2>
+    <div id="liste"><small>Renseigne ton jeton dans les réglages pour charger la liste.</small></div>
+  </section>
+
+  <div id="statut" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const cfg = JSON.parse(localStorage.getItem("vitrine-admin") || "{}");
+let pieces = [];
+
+["token", "owner", "repo", "dir"].forEach(k => { if (cfg[k]) $("#" + k).value = cfg[k]; });
+
+function dire(msg, erreur = false){
+  const s = $("#statut");
+  s.textContent = msg; s.className = erreur ? "erreur" : ""; s.style.display = "block";
+}
+function config(){
+  return { token: $("#token").value.trim(), owner: $("#owner").value.trim(),
+           repo: $("#repo").value.trim(), dir: $("#dir").value.trim().replace(/^\/|\/$/g, "") };
+}
+
+/* ---------- API GitHub ---------- */
+async function gh(chemin, opts = {}){
+  const c = config();
+  const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${chemin}`, {
+    ...opts,
+    headers: { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json", ...(opts.headers || {}) }
+  });
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    const e = new Error(j.message || r.statusText); e.status = r.status; throw e;
+  }
+  return r.json();
+}
+const encode = txt => btoa(unescape(encodeURIComponent(txt)));
+const decode = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
+
+async function lirePieces(){
+  const c = config();
+  try {
+    const f = await gh(`${c.dir}/pieces.json`);
+    return { sha: f.sha, data: JSON.parse(decode(f.content)) };
+  } catch (e) {
+    if (e.status === 404) return { sha: undefined, data: { pieces: [] } };
+    throw e;
+  }
+}
+async function ecrirePieces(sha, data, message){
+  const c = config();
+  const body = { message, content: encode(JSON.stringify(data, null, 2)) };
+  if (sha) body.sha = sha;
+  await gh(`${c.dir}/pieces.json`, { method: "PUT", body: JSON.stringify(body) });
+}
+/* Relit le fichier juste avant d'écrire, pour ne jamais écraser une modif récente */
+async function modifier(fn, message){
+  const { sha, data } = await lirePieces();
+  data.pieces = data.pieces || [];
+  fn(data);
+  await ecrirePieces(sha, data, message);
+  pieces = data.pieces;
+  afficherListe();
+}
+
+/* ---------- Photos ---------- */
+async function reduire(fichier){
+  const bmp = await createImageBitmap(fichier, { imageOrientation: "from-image" });
+  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+  return new Promise(res => cv.toBlob(res, "image/jpeg", 0.82));
+}
+const enBase64 = blob => new Promise(res => {
+  const r = new FileReader(); r.onload = () => res(r.result.split(",")[1]); r.readAsDataURL(blob);
+});
+const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "piece";
+
+$("#photos").addEventListener("change", e => {
+  $("#apercu").innerHTML = "";
+  [...e.target.files].forEach(f => {
+    const img = document.createElement("img"); img.src = URL.createObjectURL(f); img.alt = "";
+    $("#apercu").appendChild(img);
+  });
+});
+
+/* ---------- Liste des pièces ---------- */
+function afficherListe(){
+  const c = config();
+  const liste = $("#liste");
+  if (!pieces.length) { liste.innerHTML = "<small>Aucune pièce pour l’instant.</small>"; return; }
+  liste.innerHTML = "";
+  pieces.forEach(p => {
+    const vendue = p.statut === "vendue";
+    const el = document.createElement("div"); el.className = "piece";
+    const photo = p.photos && p.photos[0] ? `style="background-image:url('${p.photos[0]}')"` : "";
+    el.innerHTML = `<div class="vignette" ${photo}></div>
+      <div><b>${p.nom}</b>
+        <small>${p.prix || ""} · ${p.taille || ""} · <span class="${vendue ? "vendue-tag" : ""}">${vendue ? "Vendue" : "Disponible"}</span></small>
+        <div class="actions">
+          <label style="margin:0">♥ <input type="number" min="0" inputmode="numeric" value="${p.favoris || 0}" aria-label="Favoris"></label>
+          <button type="button" data-a="statut">${vendue ? "Remettre dispo" : "Marquer vendue"}</button>
+          <button type="button" data-a="supprimer">Supprimer</button>
+        </div></div>`;
+    el.querySelector("input").addEventListener("change", async ev => {
+      try { dire("Mise à jour…");
+        await modifier(d => { d.pieces.find(x => x.id === p.id).favoris = Number(ev.target.value) || 0; }, `Favoris : ${p.nom}`);
+        dire("Favoris mis à jour. Visible sur le site dans quelques minutes."); } catch (e) { dire(e.message, true); }
+    });
+    el.querySelector('[data-a="statut"]').addEventListener("click", async () => {
+      try { dire("Mise à jour…");
+        await modifier(d => { const x = d.pieces.find(y => y.id === p.id); x.statut = vendue ? "disponible" : "vendue"; }, `Statut : ${p.nom}`);
+        dire("Statut modifié. Visible sur le site dans quelques minutes."); } catch (e) { dire(e.message, true); }
+    });
+    el.querySelector('[data-a="supprimer"]').addEventListener("click", async () => {
+      if (!confirm(`Supprimer « ${p.nom} » de la vitrine ?`)) return;
+      try { dire("Suppression…");
+        await modifier(d => { d.pieces = d.pieces.filter(y => y.id !== p.id); }, `Suppression : ${p.nom}`);
+        dire("Pièce supprimée."); } catch (e) { dire(e.message, true); }
+    });
+    liste.appendChild(el);
+  });
+}
+
+async function charger(){
+  const c = config();
+  if (!c.token) return;
+  try { dire("Chargement…"); pieces = (await lirePieces()).data.pieces || []; afficherListe(); $("#statut").style.display = "none"; }
+  catch (e) { dire(e.status === 401 || e.status === 403 ? "Jeton refusé : vérifie qu’il a bien le droit « Contents : lecture et écriture » sur ce dépôt." : e.message, true); }
+}
+
+$("#enregistrer-reglages").addEventListener("click", () => {
+  localStorage.setItem("vitrine-admin", JSON.stringify(config()));
+  $("#reglages").open = false; charger();
+});
+
+/* ---------- Ajout d'une pièce ---------- */
+$("#ajouter").addEventListener("click", async () => {
+  const nom = $("#nom").value.trim();
+  if (!nom) return dire("Il faut au moins un nom.", true);
+  if (!config().token) return dire("Renseigne d’abord ton jeton dans les réglages.", true);
+  const btn = $("#ajouter"); btn.disabled = true;
+  try {
+    const c = config(), id = `${slug(nom)}-${Date.now().toString(36)}`, chemins = [];
+    const fichiers = [...$("#photos").files];
+    for (let i = 0; i < fichiers.length; i++) {
+      dire(`Envoi de la photo ${i + 1}/${fichiers.length}…`);
+      const nomFichier = `images/${id}-${i + 1}.jpg`;
+      await gh(`${c.dir}/${nomFichier}`, { method: "PUT", body: JSON.stringify({
+        message: `Photo : ${nom}`, content: await enBase64(await reduire(fichiers[i])) }) });
+      chemins.push(nomFichier);
+    }
+    dire("Ajout à la vitrine…");
+    await modifier(d => d.pieces.push({
+      id, nom, prix: $("#prix").value.trim(), statut: "disponible", favoris: Number($("#favoris").value) || 0,
+      taille: $("#taille").value.trim(), mesures: $("#mesures").value.trim(), matiere: $("#matiere").value.trim(),
+      entretien: $("#entretien").value.trim(), photos: chemins, vinted: $("#vinted").value.trim()
+    }), `Nouvelle pièce : ${nom}`);
+    ["photos", "nom", "prix", "taille", "mesures", "matiere", "entretien", "vinted"].forEach(k => $("#" + k).value = "");
+    $("#favoris").value = 0; $("#apercu").innerHTML = "";
+    dire("Pièce ajoutée ! Elle sera visible sur le site dans quelques minutes.");
+  } catch (e) { dire(e.message, true); }
+  btn.disabled = false;
+});
+
+charger();
+</script>
+</body>
+</html>

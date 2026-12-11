@@ -1,0 +1,21 @@
+{
+  "pieces": [
+    {
+      "id": "sac-baguette-tartan-mxjjw8xw",
+      "nom": "Sac baguette tartan",
+      "prix": "25€",
+      "statut": "disponible",
+      "favoris": 5,
+      "taille": "",
+      "mesures": "",
+      "matiere": "Polyviscose",
+      "entretien": "Lavage : En machine à 30 °C ou 40 °C, programme normal ou délicat, de préférence sur l'envers pour préserver l'intensité des couleurs. Séchage : Séchage à l'air libre conseillé pour éviter un léger rétrécissement (le coton peut bouger au sèche-linge). Repassage : Fer chaud (programme coton) avec vapeur, idéalement sur l'envers.",
+      "photos": [
+        "images/sac-baguette-tartan-mxjjw8xw-1.jpg",
+        "images/sac-baguette-tartan-mxjjw8xw-2.jpg",
+        "images/sac-baguette-tartan-mxjjw8xw-3.jpg"
+      ],
+      "vinted": "https://www.vinted.fr/items/1425119926-sac-a-main-tissu-tartan"
+    }
+  ]
+}

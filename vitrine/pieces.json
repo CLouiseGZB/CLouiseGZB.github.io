@@ -1,14 +1,73 @@
 {
   "pieces": [
-    { "id": "exemple-1", "nom": "Veste customisée brodée", "prix": "85 €", "statut": "disponible", "favoris": 15, "taille": "M",
-      "mesures": "Poitrine 52 cm à plat, longueur 64 cm", "matiere": "Denim 100 % coton, broderie fil coton",
-      "entretien": "Lavage à 30 °C sur l’envers, sans sèche-linge", "photos": [], "vinted": "https://www.vinted.fr/" },
-    { "id": "exemple-2", "nom": "Jupe portefeuille en lin", "prix": "55 €", "statut": "disponible", "favoris": 8, "taille": "S/M (ajustable)",
-      "mesures": "Tour de taille 68 à 80 cm, longueur 72 cm", "matiere": "Lin lavé",
-      "entretien": "Lavage à 30 °C, repassage doux", "photos": [], "vinted": "https://www.vinted.fr/" },
-    { "id": "exemple-3", "nom": "Corset en jacquard", "prix": "120 €", "statut": "vendue", "favoris": 22, "taille": "S",
-      "mesures": "", "matiere": "Jacquard, doublure coton", "entretien": "", "photos": [], "vinted": "" },
-    { "id": "exemple-4", "nom": "Top noué à volants", "prix": "40 €", "statut": "vendue", "favoris": 5, "taille": "M",
-      "mesures": "", "matiere": "Viscose", "entretien": "", "photos": [], "vinted": "" }
+    {
+      "id": "exemple-1",
+      "nom": "Veste customisée brodée",
+      "prix": "85 €",
+      "statut": "disponible",
+      "favoris": 15,
+      "taille": "M",
+      "mesures": "Poitrine 52 cm à plat, longueur 64 cm",
+      "matiere": "Denim 100 % coton, broderie fil coton",
+      "entretien": "Lavage à 30 °C sur l’envers, sans sèche-linge",
+      "photos": [],
+      "vinted": "https://www.vinted.fr/"
+    },
+    {
+      "id": "exemple-2",
+      "nom": "Jupe portefeuille en lin",
+      "prix": "55 €",
+      "statut": "disponible",
+      "favoris": 8,
+      "taille": "S/M (ajustable)",
+      "mesures": "Tour de taille 68 à 80 cm, longueur 72 cm",
+      "matiere": "Lin lavé",
+      "entretien": "Lavage à 30 °C, repassage doux",
+      "photos": [],
+      "vinted": "https://www.vinted.fr/"
+    },
+    {
+      "id": "exemple-3",
+      "nom": "Corset en jacquard",
+      "prix": "120 €",
+      "statut": "vendue",
+      "favoris": 22,
+      "taille": "S",
+      "mesures": "",
+      "matiere": "Jacquard, doublure coton",
+      "entretien": "",
+      "photos": [],
+      "vinted": ""
+    },
+    {
+      "id": "exemple-4",
+      "nom": "Top noué à volants",
+      "prix": "40 €",
+      "statut": "vendue",
+      "favoris": 5,
+      "taille": "M",
+      "mesures": "",
+      "matiere": "Viscose",
+      "entretien": "",
+      "photos": [],
+      "vinted": ""
+    },
+    {
+      "id": "sac-baguette-tartan-mxjk47w5",
+      "nom": "Sac baguette tartan",
+      "prix": "25€",
+      "statut": "disponible",
+      "favoris": 5,
+      "taille": "",
+      "mesures": "",
+      "matiere": "Polyviscose",
+      "entretien": "Lavage : En machine à 30 °C ou 40 °C, programme normal ou délicat, de préférence sur l'envers pour préserver l'intensité des couleurs. Séchage : Séchage à l'air libre conseillé pour éviter un léger rétrécissement (le coton peut bouger au sèche-linge). Repassage : Fer chaud (programme coton) avec vapeur, idéalement sur l'envers.",
+      "photos": [
+        "images/sac-baguette-tartan-mxjk47w5-1.jpg",
+        "images/sac-baguette-tartan-mxjk47w5-2.jpg",
+        "images/sac-baguette-tartan-mxjk47w5-3.jpg"
+      ],
+      "vinted": "https://www.vinted.fr/items/1425119926-sac-a-main-tissu-tartan"
+    }
   ]
 }

@@ -96,6 +96,19 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin-bottom:1.5rem}
 .fiche dt{font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.2rem}
 .fermer{position:absolute;top:.5rem;right:.75rem;background:none;border:0;font-size:1.8rem;color:var(--text);cursor:pointer;line-height:1}
+
+/* Carrousel photos */
+.carrousel{position:relative}
+.piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.piste::-webkit-scrollbar{display:none}
+.piste > *{flex:0 0 100%;scroll-snap-align:center}
+.fleche{position:absolute;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;padding:0;display:grid;place-items:center;
+  font-size:1.6rem;line-height:1;background:var(--panel-hover);color:var(--text);border:0;cursor:pointer;z-index:1}
+.fleche.prec{left:.4rem}.fleche.suiv{right:.4rem}
+.fleche:hover{background:var(--violet);color:#fff}
+.points{position:absolute;bottom:.7rem;left:0;right:0;display:flex;justify-content:center;gap:.4rem;pointer-events:none}
+.points i{width:.5rem;height:.5rem;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.points i.on{background:#fff}
 </style>
 </head>
 <body>
@@ -165,6 +178,30 @@ const visuel = (src, cls, alt) => src
   ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy">`
   : `<div class="${cls}" role="img" aria-label="${alt}"></div>`;
 
+const carrousel = (p, cls) => {
+  const n = p.photos.length;
+  if (n === 0) return visuel("", cls, p.nom);
+  const imgs = p.photos.map((s, i) =>
+    `<img class="${cls}" src="${s}" alt="${p.nom}, photo ${i + 1} sur ${n}" loading="${i ? "lazy" : "eager"}">`).join("");
+  if (n === 1) return imgs;
+  return `<div class="carrousel"><div class="piste">${imgs}</div>
+    <button type="button" class="fleche prec" aria-label="Photo précédente">‹</button>
+    <button type="button" class="fleche suiv" aria-label="Photo suivante">›</button>
+    <div class="points">${p.photos.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div></div>`;
+};
+function brancher(racine){
+  racine.querySelectorAll(".carrousel").forEach(c => {
+    const piste = c.querySelector(".piste"), pts = [...c.querySelectorAll(".points i")];
+    const aller = d => piste.scrollBy({ left: d * piste.clientWidth, behavior: "smooth" });
+    c.querySelector(".prec").addEventListener("click", () => aller(-1));
+    c.querySelector(".suiv").addEventListener("click", () => aller(1));
+    piste.addEventListener("scroll", () => {
+      const i = Math.round(piste.scrollLeft / piste.clientWidth);
+      pts.forEach((x, j) => x.classList.toggle("on", j === i));
+    }, { passive: true });
+  });
+}
+
 const grid = document.getElementById("grid");
 const dialog = document.getElementById("fiche");
 const contenu = document.getElementById("fiche-contenu");
@@ -177,13 +214,14 @@ function afficher(PIECES){
   const card = document.createElement("article");
   card.className = "piece" + (vendue ? " vendue" : "");
   card.tabIndex = 0;
-  card.innerHTML = `${visuel(p.photos[0], "photo", p.nom)}
+  card.innerHTML = `${carrousel(p, "photo")}
     <div class="info">
       <h3>${p.nom}</h3>
-      <p class="meta">${vendue ? "Vendue" : p.prix} · <span class="taille">Taille ${p.taille}</span></p>
+      <p class="meta">${vendue ? "Vendue" : p.prix}${p.taille ? ` · <span class="taille">Taille ${p.taille}</span>` : ""}</p>
       ${cta(p)}
     </div>`;
-  card.addEventListener("click", ev => { if (!ev.target.closest("a")) ouvrir(p); });
+  brancher(card);
+  card.addEventListener("click", ev => { if (!ev.target.closest("a, button")) ouvrir(p); });
   card.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target === card) ouvrir(p); });
   grid.appendChild(card);
 });
@@ -198,20 +236,14 @@ function ouvrir(p){
   const vendue = p.statut === "vendue";
   const lignes = [["Taille", p.taille], ["Mesures", p.mesures], ["Matière", p.matiere], ["Entretien", p.entretien]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-  const vignettes = p.photos.length > 1
-    ? `<div class="thumbs">${p.photos.map((src, i) =>
-        `<button style="background-image:url('${src}')" aria-label="Photo ${i + 1}" aria-current="${i === 0}"></button>`).join("")}</div>` : "";
-  contenu.innerHTML = `<div>${visuel(p.photos[0], "main", p.nom)}${vignettes}</div>
+  contenu.innerHTML = `<div>${carrousel(p, "main")}</div>
     <div>
       <h3>${p.nom}</h3>
       <p class="prix">${vendue ? "Vendue · disponible sur commande" : p.prix}</p>
       <dl>${lignes}</dl>
       ${cta(p)}
     </div>`;
-  contenu.querySelectorAll(".thumbs button").forEach((b, i) => b.addEventListener("click", () => {
-    contenu.querySelector(".main").src = p.photos[i];
-    contenu.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-current", x === b));
-  }));
+  brancher(contenu);
   dialog.showModal();
 }
 dialog.querySelector(".fermer").addEventListener("click", () => dialog.close());

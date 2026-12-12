@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("vitrine-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Demande sur mesure · CLouise</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#53216A;--violet-dark:#2b1238;--red:#B00000;--bg:#d8d8d8;--panel:rgba(255,255,255,.72);--text:rgba(20,20,20,.92);--muted:rgba(20,20,20,.64);--accent:var(--violet);--field:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a2e;--panel:rgba(43,18,56,.6);--text:rgba(255,255,255,.92);--muted:rgba(255,255,255,.62);--accent:#b48ad0;--field:rgba(255,255,255,.08);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1a2e;--panel:rgba(43,18,56,.6);--text:rgba(255,255,255,.92);--muted:rgba(255,255,255,.62);--accent:#b48ad0;--field:rgba(255,255,255,.08);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.theme{position:fixed;top:.75rem;right:.75rem;z-index:20;width:2.6rem;height:2.6rem;padding:0;display:grid;place-items:center;
+  background:var(--panel);color:var(--text);border:1px solid var(--accent);border-left-width:4px;cursor:pointer;backdrop-filter:blur(6px)}
+.theme:hover{background:var(--accent);color:var(--bg)}
+.theme .soleil{display:none}
+:root[data-theme="dark"] .theme .soleil{display:block}
+:root[data-theme="dark"] .theme .lune{display:none}
+
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:300 1.05rem/1.7 Roboto,sans-serif;padding:2rem 1.25rem 4rem}
+main{max-width:38rem;margin:0 auto}
+a{color:inherit}
+h1{font:400 clamp(1.8rem,6vw,2.6rem)/1.1 "Trajan Pro",Cinzel,serif;letter-spacing:.15rem;text-transform:uppercase;margin:1rem 0 .5rem}
+.intro{color:var(--muted);margin-bottom:1.5rem}
+.seam{border:0;border-top:2px dashed var(--accent);opacity:.55;width:6rem;margin:1rem 0 1.5rem}
+fieldset{border:0;background:var(--panel);border-left:4px solid var(--accent);padding:1rem 1.1rem 1.2rem;margin-bottom:1rem}
+legend{float:left;width:100%;font:500 .85rem/1.4 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+legend + *{clear:both}
+label{display:block;font-size:.9rem;color:var(--muted);margin:.8rem 0 .2rem}
+input[type=text],input[type=date],input[type=number],textarea{width:100%;padding:.7rem;font:inherit;color:var(--text);background:var(--field);border:1px solid rgba(83,33,106,.35);border-radius:0}
+textarea{min-height:6rem}
+:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(83,33,106,.38)}
+.choix{display:grid;gap:.5rem}
+.choix label{display:flex;gap:.7rem;align-items:flex-start;margin:0;padding:.7rem .9rem;background:var(--field);color:var(--text);border:1px solid rgba(83,33,106,.35);font-size:1rem;cursor:pointer}
+.choix input{margin-top:.35rem;accent-color:var(--violet)}
+.choix small{display:block;color:var(--muted);font-size:.85rem}
+.mesures{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .8rem}
+.note{background:var(--field);border-left:4px solid var(--red);padding:.7rem .9rem;margin-top:.8rem;font-size:.95rem}
+.btn{display:block;width:100%;padding:.85rem 1.1rem;margin-top:.6rem;background:var(--violet);color:#fff;border:0;border-left:4px solid rgba(255,255,255,.4);
+  font:500 .92rem/1.2 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--violet-dark)}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--accent);border-left-width:4px}
+pre{white-space:pre-wrap;font:400 .95rem/1.6 Roboto,sans-serif;background:var(--field);padding:1rem;border-left:4px solid var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<button type="button" class="theme" id="theme" aria-label="Basculer entre mode clair et mode sombre">
+<svg class="lune" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+<svg class="soleil" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<main>
+  <a href="index.html">← Retour à la vitrine</a>
+  <h1>Demande sur mesure</h1>
+  <hr class="seam">
+  <p class="intro">Raconte-moi ton projet. Le formulaire prépare un message prêt à m’envoyer sur Instagram, et je te réponds avec un devis.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Ta pièce</legend>
+      <div class="choix" role="radiogroup">
+        <label><input type="radio" name="type" value="Vêtement" required> <span>Un vêtement<small>Robe, jupe, haut, veste… (j’aurai besoin de tes mesures)</small></span></label>
+        <label><input type="radio" name="type" value="Sac / accessoire"> <span>Un sac ou un accessoire<small>Pas besoin de mesures</small></span></label>
+      </div>
+      <label for="projet">Décris ton idée</label>
+      <textarea id="projet" placeholder="Style, couleurs, détails, occasion…"></textarea>
+      <label for="inspiration">Lien d’inspiration (optionnel)</label>
+      <input type="text" id="inspiration" placeholder="Lien d’une image ou d’un post. Tu pourras aussi m’envoyer des photos en DM.">
+    </fieldset>
+
+    <fieldset id="bloc-mesures" hidden>
+      <legend>Tes mesures (en cm)</legend>
+      <div class="mesures">
+        <div><label for="poitrine">Tour de poitrine</label><input type="number" id="poitrine" inputmode="decimal" min="0"></div>
+        <div><label for="taille">Tour de taille</label><input type="number" id="taille" inputmode="decimal" min="0"></div>
+        <div><label for="hanches">Tour de hanches</label><input type="number" id="hanches" inputmode="decimal" min="0"></div>
+        <div><label for="longueur">Longueur souhaitée</label><input type="number" id="longueur" inputmode="decimal" min="0"></div>
+      </div>
+      <label for="taille-hab">Ta taille habituelle (optionnel)</label>
+      <input type="text" id="taille-hab" placeholder="Ex. 38 ou M">
+      <label class="choix" style="margin-top:.8rem"><span style="display:flex;gap:.7rem"><input type="checkbox" id="sans-mesures"> Je ne connais pas mes mesures, guide-moi</span></label>
+    </fieldset>
+
+    <fieldset id="bloc-tissu" hidden>
+      <legend>Le tissu</legend>
+      <div class="choix" role="radiogroup">
+        <label><input type="radio" name="tissu" value="Fourni par la créatrice" checked> <span>Tu fournis le tissu<small>Je choisis et j’achète le tissu pour ta pièce</small></span></label>
+        <label><input type="radio" name="tissu" value="Apporté par la cliente"> <span>J’apporte mon propre tissu<small>Je te donnerai le métrage nécessaire</small></span></label>
+      </div>
+      <p class="note" id="note-acompte"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>À propos de toi</legend>
+      <label for="prenom">Prénom</label><input type="text" id="prenom" autocomplete="given-name">
+      <label for="insta">Ton compte Instagram (optionnel)</label><input type="text" id="insta" placeholder="@toncompte">
+      <label for="date">Pour quand ? (optionnel)</label><input type="date" id="date">
+      <label for="budget">Budget approximatif (optionnel)</label><input type="text" id="budget" placeholder="Ex. 100 €">
+    </fieldset>
+    <button class="btn" type="submit">Préparer mon message</button>
+  </form>
+
+  <section id="resultat" hidden aria-live="polite">
+    <h1 style="font-size:1.4rem">Ton message</h1>
+    <pre id="message"></pre>
+    <button class="btn" id="envoyer" type="button">Copier et ouvrir Instagram</button>
+    <button class="btn sec" id="copier" type="button">Copier seulement</button>
+    <p class="intro" style="margin-top:1rem">Colle le message dans la conversation Instagram et ajoute tes photos d’inspiration. Je reviens vers toi avec un devis.</p>
+  </section>
+</main>
+
+<script>
+/* ===== TES RÉGLAGES ===== */
+const INSTAGRAM = "clouisegzb";
+const ACOMPTE_INFO = "Quand c’est moi qui fournis le tissu, un acompte est demandé pour lancer l’achat. Son montant est précisé dans le devis, et il n’est plus remboursable une fois le tissu acheté.";
+/* ========================= */
+
+const $ = s => document.querySelector(s);
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+const vetement = () => val("type") === "Vêtement";
+
+function majFormulaire(){
+  const choisi = !!val("type");
+  $("#bloc-mesures").hidden = !vetement();
+  $("#bloc-tissu").hidden = !choisi;
+  $("#note-acompte").hidden = val("tissu") !== "Fourni par la créatrice";
+  $("#note-acompte").textContent = ACOMPTE_INFO;
+}
+document.querySelectorAll('input[name="type"], input[name="tissu"]').forEach(i => i.addEventListener("change", majFormulaire));
+majFormulaire();
+
+const modele = new URLSearchParams(location.search).get("modele");
+if (modele) $("#projet").value = `Une pièce inspirée de « ${modele} »\n`;
+
+let texte = "";
+$("#form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (!val("type")) { alert("Choisis d’abord le type de pièce (vêtement ou sac / accessoire)."); return; }
+  const l = [`Bonjour, je voudrais une création sur mesure${$("#prenom").value ? ` (${$("#prenom").value})` : ""}.`, "", `Type : ${val("type")}`];
+  if ($("#projet").value.trim()) l.push(`Idée : ${$("#projet").value.trim()}`);
+  if ($("#inspiration").value.trim()) l.push(`Inspiration : ${$("#inspiration").value.trim()}`);
+  if (vetement()) {
+    if ($("#sans-mesures").checked) l.push("Mesures : je ne les connais pas, j’ai besoin d’être guidée");
+    else {
+      const m = [["Poitrine", "poitrine"], ["Taille", "taille"], ["Hanches", "hanches"], ["Longueur souhaitée", "longueur"]]
+        .filter(([, id]) => $("#" + id).value).map(([n, id]) => `${n} ${$("#" + id).value} cm`);
+      if (m.length) l.push(`Mesures : ${m.join(", ")}`);
+    }
+    if ($("#taille-hab").value.trim()) l.push(`Taille habituelle : ${$("#taille-hab").value.trim()}`);
+  }
+  l.push(`Tissu : ${val("tissu") === "Fourni par la créatrice" ? "fourni par toi (acompte demandé)" : "j’apporte mon tissu"}`);
+  if ($("#date").value) l.push(`Pour le : ${new Date($("#date").value).toLocaleDateString("fr-FR")}`);
+  if ($("#budget").value.trim()) l.push(`Budget : ${$("#budget").value.trim()}`);
+  if ($("#insta").value.trim()) l.push(`Mon Instagram : ${$("#insta").value.trim()}`);
+  texte = l.join("\n");
+  $("#message").textContent = texte;
+  $("#form").hidden = true; $("#resultat").hidden = false;
+  $("#resultat").scrollIntoView({ behavior: "smooth" });
+});
+const copier = () => navigator.clipboard.writeText(texte).catch(() => {});
+$("#copier").addEventListener("click", async () => { await copier(); $("#copier").textContent = "Message copié ✓"; });
+$("#envoyer").addEventListener("click", async () => { await copier(); location.href = `https://ig.me/m/${INSTAGRAM}`; });
+</script>
+<script>
+document.getElementById("theme").addEventListener("click", () => {
+  const r = document.documentElement, n = r.dataset.theme === "dark" ? "light" : "dark";
+  r.dataset.theme = n;
+  try { localStorage.setItem("vitrine-theme", n); } catch (e) {}
+});
+</script>
+</body>
+</html>

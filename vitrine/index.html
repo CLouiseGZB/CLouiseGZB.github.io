@@ -127,7 +127,10 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .filtres button{padding:.45rem .9rem;background:var(--panel);border:1px solid transparent;border-left:4px solid transparent;color:var(--text);
   font:500 .8rem/1 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .filtres button[aria-pressed="true"]{border-left-color:var(--accent);background:var(--panel-hover)}
-.filtres .sep{width:1px;background:var(--accent);opacity:.4;margin:0 .25rem}
+.filtre-panneau{width:100%;display:grid;gap:1.1rem;background:var(--panel);padding:1rem;border-left:4px solid var(--accent)}
+.filtre-groupe b{display:block;font:500 .75rem/1 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem}
+.filtre-panneau > button{justify-self:start}
 .badge{display:inline-block;margin-left:.4rem;padding:.1rem .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red)}
 .fiche .btn.partager{margin-top:.6rem;width:100%;background:transparent;border:1px solid var(--accent);cursor:pointer;font-family:inherit}
 </style>
@@ -232,26 +235,48 @@ const grid = document.getElementById("grid");
 const dialog = document.getElementById("fiche");
 const contenu = document.getElementById("fiche-contenu");
 
-let TOUTES = [], TRI = "favoris"; const F = { categorie: "", taille: "" };
+let TOUTES = [], TRI = "favoris", PANNEAU_OUVERT = false; const F = { cat: "", mat: "", taille: "" };
 const comparer = (a, b) => TRI === "manuel" ? 0 : (a.statut === "vendue") - (b.statut === "vendue") || (b.favoris || 0) - (a.favoris || 0);
-function filtrer(){
-  afficher(TOUTES.filter(p => (!F.categorie || p.categorie === F.categorie) && (!F.taille || p.taille === F.taille)));
-}
+const GROUPES = [
+  ["cat", "Catégories", p => p.categories || (p.categorie ? [p.categorie] : [])],
+  ["mat", "Matières", p => p.matieres || []],
+  ["taille", "Tailles", p => p.taille ? [p.taille] : []]
+];
+const garde = (p, sauf) => GROUPES.every(([k, , lire]) => k === sauf || !F[k] || lire(p).includes(F[k]));
+function filtrer(){ afficher(TOUTES.filter(p => garde(p))); }
 function construireFiltres(){
-  const zone = document.getElementById("filtres");
-  const cats = [...new Set(TOUTES.map(p => p.categorie).filter(Boolean))];
-  const tailles = [...new Set(TOUTES.map(p => p.taille).filter(Boolean))];
-  zone.innerHTML = "";
-  if (cats.length < 2 && tailles.length < 2) return;
-  const puce = (txt, cle, val) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = txt;
-    b.setAttribute("aria-pressed", F[cle] === val);
-    b.addEventListener("click", () => { F[cle] = F[cle] === val ? "" : val; construireFiltres(); filtrer(); });
-    zone.appendChild(b);
-  };
-  cats.forEach(c => puce(c, "categorie", c));
-  if (cats.length && tailles.length) zone.insertAdjacentHTML("beforeend", '<span class="sep"></span>');
-  tailles.forEach(t => puce("Taille " + t, "taille", t));
+  const zone = document.getElementById("filtres"); zone.innerHTML = "";
+  const groupes = GROUPES.map(([k, titre, lire]) => ({ k, titre, lire, valeurs: [...new Set(TOUTES.flatMap(lire))] }))
+    .filter(g => g.valeurs.length >= 2);
+  if (!groupes.length) return;
+  const actifs = Object.values(F).filter(Boolean).length;
+  const bouton = document.createElement("button"); bouton.type = "button";
+  bouton.setAttribute("aria-expanded", PANNEAU_OUVERT);
+  bouton.innerHTML = `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrer${actifs ? ` (${actifs})` : ""}`;
+  bouton.addEventListener("click", () => { PANNEAU_OUVERT = !PANNEAU_OUVERT; construireFiltres(); });
+  zone.appendChild(bouton);
+  const panneau = document.createElement("div"); panneau.className = "filtre-panneau"; panneau.hidden = !PANNEAU_OUVERT;
+  groupes.forEach(g => {
+    const bloc = document.createElement("div"); bloc.className = "filtre-groupe";
+    bloc.innerHTML = `<b>${g.titre}</b><div class="puces"></div>`;
+    g.valeurs.forEach(v => {
+      const n = TOUTES.filter(p => garde(p, g.k) && g.lire(p).includes(v)).length;
+      if (!n && F[g.k] !== v) return;
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = `${g.k === "taille" ? "Taille " : ""}${v} (${n})`;
+      b.setAttribute("aria-pressed", F[g.k] === v);
+      b.addEventListener("click", () => { F[g.k] = F[g.k] === v ? "" : v; construireFiltres(); filtrer(); });
+      bloc.querySelector(".puces").appendChild(b);
+    });
+    panneau.appendChild(bloc);
+  });
+  if (actifs) {
+    const rien = document.createElement("button"); rien.type = "button";
+    rien.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i> Tout effacer';
+    rien.addEventListener("click", () => { F.cat = F.mat = F.taille = ""; construireFiltres(); filtrer(); });
+    panneau.appendChild(rien);
+  }
+  zone.appendChild(panneau);
 }
 function afficher(PIECES){
 grid.innerHTML = PIECES.length ? "" : "Aucune pièce ne correspond à ce filtre.";

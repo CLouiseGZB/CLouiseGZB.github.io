@@ -60,6 +60,14 @@ button:disabled{opacity:.5}
 .check input{width:auto}
 .piece .actions .ordre{padding:.55rem .8rem}
 button.secondaire{width:100%;margin-top:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;margin:0;font-size:inherit;position:relative}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip span{padding:.5rem .8rem;border:1px solid var(--accent);color:var(--text);cursor:pointer;font-size:.9rem}
+.chip input:checked + span{background:var(--violet);border-color:var(--violet);color:#fff}
+.chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(83,33,106,.4)}
+.ajout{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-top:.5rem}
+.ajout button{padding:.6rem .9rem}
 </style>
 </head>
 <body>
@@ -90,11 +98,13 @@ button.secondaire{width:100%;margin-top:.6rem}
     <div class="apercu" id="apercu"></div>
 
     <label for="nom">Nom</label><input id="nom" placeholder="Veste customisée brodée">
-    <div class="row">
-      <div><label for="categorie">Catégorie</label><select id="categorie">
-        <option>Sac</option><option>Haut</option><option>Bas</option><option>Robe</option><option>Veste</option><option>Accessoire</option><option>Autre</option></select></div>
-      <div><label for="statut-champ">Statut</label><select id="statut-champ"><option value="disponible">Disponible</option><option value="vendue">Vendue</option></select></div>
-    </div>
+    <div><label for="statut-champ">Statut</label><select id="statut-champ"><option value="disponible">Disponible</option><option value="vendue">Vendue</option></select></div>
+    <label>Catégories (une ou plusieurs)</label>
+    <div class="chips" id="chips-cat"></div>
+    <div class="ajout"><input id="new-cat" placeholder="Nouvelle catégorie"><button type="button" id="add-cat">Ajouter</button></div>
+    <label>Matières</label>
+    <div class="chips" id="chips-mat"></div>
+    <div class="ajout"><input id="new-mat" placeholder="Nouvelle matière"><button type="button" id="add-mat">Ajouter</button></div>
     <div class="row">
       <div><label for="prix">Prix</label><input id="prix" placeholder="85 €"></div>
       <div><label for="taille">Taille</label><input id="taille" placeholder="M"></div>
@@ -204,6 +214,7 @@ async function agir(fn, msg, ok){
   try { dire("Mise à jour…"); await modifier(fn, msg); dire(ok); } catch (e) { dire(e.message, true); }
 }
 function afficherListe(){
+  rendreChips("cat"); rendreChips("mat");
   const liste = $("#liste");
   if (!pieces.length) { liste.innerHTML = "<small>Aucune pièce pour l’instant.</small>"; return; }
   liste.innerHTML = "";
@@ -213,7 +224,7 @@ function afficherListe(){
     const photo = p.photos && p.photos[0] ? `style="background-image:url('${p.photos[0]}')"` : "";
     el.innerHTML = `<div class="vignette" ${photo}></div>
       <div><b>${p.nom}</b>
-        <small>${p.categorie || "—"} · ${p.prix || ""} · <span class="${vendue ? "vendue-tag" : ""}">${vendue ? "Vendue" : "Disponible"}</span>${p.nonRefait ? " · rupture de stock" : ""}</small>
+        <small>${(p.categories || [p.categorie]).filter(Boolean).join(", ") || "—"} · ${p.prix || ""} · <span class="${vendue ? "vendue-tag" : ""}">${vendue ? "Vendue" : "Disponible"}</span>${p.nonRefait ? " · rupture de stock" : ""}</small>
         <div class="actions">
           <label style="margin:0">♥ <input type="number" min="0" inputmode="numeric" value="${p.favoris || 0}" aria-label="Favoris"></label>
           <button type="button" data-a="modifier"><i class="fa-solid fa-pen" aria-hidden="true"></i> Modifier</button>
@@ -264,6 +275,41 @@ $("#enregistrer-reglages").addEventListener("click", () => {
 });
 
 /* ---------- Ajout / modification d'une pièce ---------- */
+/* Catégories et matières : listes de départ, enrichies de tout ce qui existe déjà */
+const CATS_DEF = ["Sacs & pochettes", "Chapeaux & accessoires", "Hauts", "Pantalons", "Jupes", "Robes", "Enfant"];
+const MATS_DEF = ["Madras", "Jean", "Wax"];
+const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const choix = { cat: new Set(), mat: new Set() };
+const CFG = {
+  cat: { def: CATS_DEF, zone: "#chips-cat", champ: "#new-cat", lire: p => p.categories || (p.categorie ? [p.categorie] : []) },
+  mat: { def: MATS_DEF, zone: "#chips-mat", champ: "#new-mat", lire: p => p.matieres || [] }
+};
+function options(k){
+  const liste = [...CFG[k].def];
+  [...pieces.flatMap(CFG[k].lire), ...choix[k]].forEach(v => { if (!liste.some(x => norm(x) === norm(v))) liste.push(v); });
+  return liste;
+}
+function rendreChips(k){
+  const z = $(CFG[k].zone); z.innerHTML = "";
+  options(k).forEach(v => {
+    const l = document.createElement("label"); l.className = "chip";
+    const i = document.createElement("input"); i.type = "checkbox"; i.checked = choix[k].has(v);
+    i.addEventListener("change", () => { if (i.checked) choix[k].add(v); else choix[k].delete(v); });
+    const s = document.createElement("span"); s.textContent = v;
+    l.append(i, s); z.appendChild(l);
+  });
+}
+function ajouterChoix(k){
+  let v = $(CFG[k].champ).value.trim(); if (!v) return;
+  v = v.charAt(0).toUpperCase() + v.slice(1);
+  choix[k].add(options(k).find(x => norm(x) === norm(v)) || v);
+  $(CFG[k].champ).value = ""; rendreChips(k);
+}
+["cat", "mat"].forEach(k => {
+  $("#add-" + k).addEventListener("click", () => ajouterChoix(k));
+  $(CFG[k].champ).addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); ajouterChoix(k); } });
+});
+
 let edition = null, photosEd = [];
 const CHAMPS_TEXTE = ["nom", "prix", "taille", "mesures", "matiere", "entretien", "vinted"];
 
@@ -284,7 +330,7 @@ function majPhotosEd(){
 function reinitForm(){
   edition = null; photosEd = []; majPhotosEd();
   [...CHAMPS_TEXTE, "photos"].forEach(k => $("#" + k).value = "");
-  $("#favoris").value = 0; $("#apercu").innerHTML = ""; $("#categorie").selectedIndex = 0;
+  $("#favoris").value = 0; $("#apercu").innerHTML = ""; choix.cat.clear(); choix.mat.clear(); rendreChips("cat"); rendreChips("mat");
   $("#statut-champ").value = "disponible"; $("#nonrefait").checked = false;
   $("#titre-form").textContent = "Ajouter une pièce"; $("#ajouter").textContent = "Ajouter à la vitrine"; $("#annuler").hidden = true;
 }
@@ -292,7 +338,7 @@ function editer(p){
   reinitForm();
   edition = p.id; photosEd = [...(p.photos || [])]; majPhotosEd();
   CHAMPS_TEXTE.forEach(k => $("#" + k).value = p[k] || "");
-  $("#favoris").value = p.favoris || 0; $("#categorie").value = p.categorie || "Autre";
+  $("#favoris").value = p.favoris || 0; CFG.cat.lire(p).forEach(v => choix.cat.add(v)); CFG.mat.lire(p).forEach(v => choix.mat.add(v)); rendreChips("cat"); rendreChips("mat");
   $("#statut-champ").value = p.statut || "disponible"; $("#nonrefait").checked = !!p.nonRefait;
   $("#titre-form").textContent = `Modifier : ${p.nom}`; $("#ajouter").textContent = "Enregistrer les modifications"; $("#annuler").hidden = false;
   $("#titre-form").scrollIntoView({ behavior: "smooth" });
@@ -323,7 +369,7 @@ $("#ajouter").addEventListener("click", async () => {
       nouveaux.push(chemin);
     }
     const piece = { id, nom, prix: $("#prix").value.trim(), statut: $("#statut-champ").value, favoris: Number($("#favoris").value) || 0,
-      categorie: $("#categorie").value, taille: $("#taille").value.trim(), mesures: $("#mesures").value.trim(),
+      categories: [...choix.cat], matieres: [...choix.mat], taille: $("#taille").value.trim(), mesures: $("#mesures").value.trim(),
       matiere: $("#matiere").value.trim(), entretien: $("#entretien").value.trim(), vinted: $("#vinted").value.trim(),
       nonRefait: $("#nonrefait").checked, photos: [...photosEd, ...nouveaux] };
     dire("Enregistrement…");
@@ -337,6 +383,7 @@ $("#ajouter").addEventListener("click", async () => {
   btn.disabled = false;
 });
 
+rendreChips("cat"); rendreChips("mat");
 charger();
 </script>
 <script>

@@ -1,19 +1,6 @@
 {
   "pieces": [
     {
-      "id": "exemple-1",
-      "nom": "Veste customisée brodée",
-      "prix": "85 €",
-      "statut": "disponible",
-      "favoris": 15,
-      "taille": "M",
-      "mesures": "Poitrine 52 cm à plat, longueur 64 cm",
-      "matiere": "Denim 100 % coton, broderie fil coton",
-      "entretien": "Lavage à 30 °C sur l’envers, sans sèche-linge",
-      "photos": [],
-      "vinted": "https://www.vinted.fr/"
-    },
-    {
       "id": "exemple-2",
       "nom": "Jupe portefeuille en lin",
       "prix": "55 €",

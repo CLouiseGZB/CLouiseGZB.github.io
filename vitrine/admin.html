@@ -68,6 +68,15 @@ button.secondaire{width:100%;margin-top:.6rem}
 .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(83,33,106,.4)}
 .ajout{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-top:.5rem}
 .ajout button{padding:.6rem .9rem}
+dialog#editeur{border:0;padding:1rem;max-width:min(26rem,94vw);width:100%;background:var(--bg);color:var(--text);border-left:4px solid var(--accent)}
+dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
+#editeur h2{margin-bottom:.75rem}
+#ed-canvas{width:100%;aspect-ratio:4/5;display:block;touch-action:none;cursor:grab;background:#fff}
+#editeur input[type=range]{padding:0;border:0;background:none}
+#editeur button.primary{margin-top:0}
+.vignette-ed{display:grid;gap:.25rem;width:7rem}
+.vignette-ed img{width:7rem;aspect-ratio:4/5;object-fit:cover}
+.vignette-ed div{display:flex;gap:.2rem}
 </style>
 </head>
 <body>
@@ -92,7 +101,7 @@ button.secondaire{width:100%;margin-top:.6rem}
 
   <section>
     <h2 id="titre-form">Ajouter une pièce</h2>
-    <label for="photos">Photos (appareil photo ou galerie)</label>
+    <label for="photos">Photos (appareil photo ou galerie). Cadrage automatique, retouchable avec <i class="fa-solid fa-crop-simple" aria-hidden="true"></i></label>
     <input id="photos" type="file" accept="image/*" multiple>
     <div class="apercu" id="photos-existantes"></div>
     <div class="apercu" id="apercu"></div>
@@ -126,7 +135,23 @@ button.secondaire{width:100%;margin-top:.6rem}
     <div id="liste" style="margin-top:1rem"><small>Renseigne ton jeton dans les réglages pour charger la liste.</small></div>
   </section>
 
-  <div id="statut" role="status" aria-live="polite"></div>
+  <dialog id="editeur" aria-label="Recadrer la photo">
+  <h2>Recadrer la photo</h2>
+  <canvas id="ed-canvas" width="800" height="1000"></canvas>
+  <p style="font-size:.85rem;color:var(--muted);margin-top:.4rem">Fais glisser la photo pour la placer. Le cadre est exactement celui de la vignette, et la grille t'aide à redresser.</p>
+  <label for="ed-zoom">Zoom</label><input type="range" id="ed-zoom" min="1" max="3" step="0.01" value="1">
+  <label for="ed-angle">Redresser</label><input type="range" id="ed-angle" min="-20" max="20" step="0.5" value="0">
+  <div class="row" style="margin-top:.75rem">
+    <button type="button" id="ed-g"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 90°</button>
+    <button type="button" id="ed-d"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> 90°</button>
+  </div>
+  <div class="row" style="margin-top:.75rem">
+    <button type="button" id="ed-annuler">Annuler</button>
+    <button type="button" class="primary" id="ed-ok">Valider</button>
+  </div>
+</dialog>
+
+<div id="statut" role="status" aria-live="polite"></div>
 </main>
 
 <script>
@@ -201,12 +226,12 @@ const enBase64 = blob => new Promise(res => {
 });
 const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "piece";
 
-$("#photos").addEventListener("change", e => {
-  $("#apercu").innerHTML = "";
-  [...e.target.files].forEach(f => {
-    const img = document.createElement("img"); img.src = URL.createObjectURL(f); img.alt = "";
-    $("#apercu").appendChild(img);
-  });
+$("#photos").addEventListener("change", async ev => {
+  for (const f of [...ev.target.files]) {
+    const blob = await cadrageAuto(f);
+    photosEd.push({ blob, url: URL.createObjectURL(blob), source: f });
+  }
+  ev.target.value = ""; majPhotosEd();
 });
 
 /* ---------- Liste des pièces ---------- */
@@ -313,17 +338,91 @@ function ajouterChoix(k){
 let edition = null, photosEd = [];
 const CHAMPS_TEXTE = ["nom", "prix", "taille", "mesures", "matiere", "entretien", "vinted"];
 
+/* ---------- Éditeur de cadrage (cadre 4:5 = vignette de la vitrine) ---------- */
+const FW = 800, FH = 1000;
+const ED = { bmp: null, quart: 0, fin: 0, zoom: 1, ox: 0, oy: 0, ok: null };
+function geom(){
+  const th = (ED.quart * 90 + ED.fin) * Math.PI / 180, c = Math.abs(Math.cos(th)), sn = Math.abs(Math.sin(th));
+  const w = ED.bmp.width, h = ED.bmp.height, bw = FW * c + FH * sn, bh = FW * sn + FH * c;
+  return { th, w, h, bw, bh, s: Math.max(bw / w, bh / h) * ED.zoom };
+}
+function borner(){
+  const g = geom(), c = Math.cos(-g.th), sn = Math.sin(-g.th);
+  let ux = ED.ox * c - ED.oy * sn, uy = ED.ox * sn + ED.oy * c;
+  const mx = Math.max(0, g.s * g.w / 2 - g.bw / 2), my = Math.max(0, g.s * g.h / 2 - g.bh / 2);
+  ux = Math.min(mx, Math.max(-mx, ux)); uy = Math.min(my, Math.max(-my, uy));
+  ED.ox = ux * Math.cos(g.th) - uy * Math.sin(g.th); ED.oy = ux * Math.sin(g.th) + uy * Math.cos(g.th);
+}
+function dessiner(ctx, guide){
+  borner(); const g = geom();
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, FW, FH);
+  ctx.save(); ctx.translate(FW / 2 + ED.ox, FH / 2 + ED.oy); ctx.rotate(g.th); ctx.scale(g.s, g.s);
+  ctx.drawImage(ED.bmp, -g.w / 2, -g.h / 2); ctx.restore();
+  if (guide) {
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 2;
+    ctx.beginPath();
+    for (let i = 1; i < 3; i++) { ctx.moveTo(FW * i / 3, 0); ctx.lineTo(FW * i / 3, FH); ctx.moveTo(0, FH * i / 3); ctx.lineTo(FW, FH * i / 3); }
+    ctx.stroke(); ctx.shadowBlur = 0;
+  }
+}
+const enBlob = cv => new Promise(res => cv.toBlob(res, "image/jpeg", 0.85));
+const lireBitmap = blob => createImageBitmap(blob, { imageOrientation: "from-image" });
+function initED(bmp){ Object.assign(ED, { bmp, quart: 0, fin: 0, zoom: 1, ox: 0, oy: 0 }); }
+async function cadrageAuto(source){
+  initED(await lireBitmap(source));
+  const cv = document.createElement("canvas"); cv.width = FW; cv.height = FH;
+  dessiner(cv.getContext("2d"), false); return enBlob(cv);
+}
+const edCv = $("#ed-canvas"), edCtx = edCv.getContext("2d");
+function redessiner(){ dessiner(edCtx, true); }
+async function ouvrirEditeur(source, apres){
+  initED(await lireBitmap(source)); ED.ok = apres;
+  $("#ed-zoom").value = 1; $("#ed-angle").value = 0;
+  $("#editeur").showModal(); redessiner();
+}
+$("#ed-zoom").addEventListener("input", e => { ED.zoom = Number(e.target.value); redessiner(); });
+$("#ed-angle").addEventListener("input", e => { ED.fin = Number(e.target.value); redessiner(); });
+$("#ed-g").addEventListener("click", () => { ED.quart--; redessiner(); });
+$("#ed-d").addEventListener("click", () => { ED.quart++; redessiner(); });
+$("#ed-annuler").addEventListener("click", () => $("#editeur").close());
+$("#ed-ok").addEventListener("click", async () => {
+  const cv = document.createElement("canvas"); cv.width = FW; cv.height = FH;
+  dessiner(cv.getContext("2d"), false);
+  const blob = await enBlob(cv); $("#editeur").close(); ED.ok(blob);
+});
+let glisse = null;
+edCv.addEventListener("pointerdown", e => { glisse = { x: e.clientX, y: e.clientY }; edCv.setPointerCapture(e.pointerId); edCv.style.cursor = "grabbing"; });
+edCv.addEventListener("pointermove", e => {
+  if (!glisse) return;
+  const k = FW / edCv.getBoundingClientRect().width;
+  ED.ox += (e.clientX - glisse.x) * k; ED.oy += (e.clientY - glisse.y) * k;
+  glisse = { x: e.clientX, y: e.clientY }; redessiner();
+});
+["pointerup", "pointercancel"].forEach(t => edCv.addEventListener(t, () => { glisse = null; edCv.style.cursor = "grab"; }));
+
+/* ---------- Photos de la pièce : chemins existants (texte) ou nouvelles photos {blob, url, source} ---------- */
 function majPhotosEd(){
   const z = $("#photos-existantes"); z.innerHTML = "";
-  photosEd.forEach((src, i) => {
-    const w = document.createElement("div"); w.style.cssText = "display:grid;gap:.25rem;width:4.5rem";
-    w.innerHTML = `<img src="${src}" alt="Photo ${i + 1}" style="width:4.5rem;aspect-ratio:4/5;object-fit:cover">
-      <div style="display:flex;gap:.2rem"><button type="button" aria-label="Avancer"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" aria-label="Reculer"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" aria-label="Retirer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`;
-    const [g, d, x] = w.querySelectorAll("button");
+  photosEd.forEach((p, i) => {
+    const src = typeof p === "string" ? p : p.url;
+    const w = document.createElement("div"); w.className = "vignette-ed";
+    w.innerHTML = `<img src="${src}" alt="Photo ${i + 1}">
+      <div><button type="button" aria-label="Avancer"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+      <button type="button" aria-label="Recadrer"><i class="fa-solid fa-crop-simple" aria-hidden="true"></i></button>
+      <button type="button" aria-label="Reculer"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <button type="button" aria-label="Retirer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`;
+    const [g, r, d, x] = w.querySelectorAll("button");
     const echanger = j => { if (j < 0 || j >= photosEd.length) return; [photosEd[i], photosEd[j]] = [photosEd[j], photosEd[i]]; majPhotosEd(); };
     g.addEventListener("click", () => echanger(i - 1));
     d.addEventListener("click", () => echanger(i + 1));
     x.addEventListener("click", () => { photosEd.splice(i, 1); majPhotosEd(); });
+    r.addEventListener("click", async () => {
+      try {
+        let source = typeof p === "string" ? null : p.source;
+        if (!source) { const rep = await fetch(p, { cache: "reload" }); if (!rep.ok) throw new Error("Photo pas encore en ligne, réessaie dans une minute."); source = await rep.blob(); }
+        await ouvrirEditeur(source, blob => { photosEd[i] = { blob, url: URL.createObjectURL(blob), source }; majPhotosEd(); });
+      } catch (e) { dire(e.message, true); }
+    });
     z.appendChild(w);
   });
 }
@@ -359,19 +458,19 @@ $("#ajouter").addEventListener("click", async () => {
   if (!config().token) return dire("Renseigne d’abord ton jeton dans les réglages.", true);
   const btn = $("#ajouter"); btn.disabled = true;
   try {
-    const c = config(), id = edition || `${slug(nom)}-${Date.now().toString(36)}`, nouveaux = [];
-    const fichiers = [...$("#photos").files];
-    for (let i = 0; i < fichiers.length; i++) {
-      dire(`Envoi de la photo ${i + 1}/${fichiers.length}…`);
+    const c = config(), id = edition || `${slug(nom)}-${Date.now().toString(36)}`, finales = [];
+    for (let i = 0; i < photosEd.length; i++) {
+      const p = photosEd[i];
+      if (typeof p === "string") { finales.push(p); continue; }
+      dire(`Envoi de la photo ${i + 1}/${photosEd.length}…`);
       const chemin = `images/${id}-${Date.now().toString(36)}-${i + 1}.jpg`;
-      await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({
-        message: `Photo : ${nom}`, content: await enBase64(await reduire(fichiers[i])) }) });
-      nouveaux.push(chemin);
+      await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: `Photo : ${nom}`, content: await enBase64(p.blob) }) });
+      finales.push(chemin);
     }
     const piece = { id, nom, prix: $("#prix").value.trim(), statut: $("#statut-champ").value, favoris: Number($("#favoris").value) || 0,
       categories: [...choix.cat], matieres: [...choix.mat], taille: $("#taille").value.trim(), mesures: $("#mesures").value.trim(),
       matiere: $("#matiere").value.trim(), entretien: $("#entretien").value.trim(), vinted: $("#vinted").value.trim(),
-      nonRefait: $("#nonrefait").checked, photos: [...photosEd, ...nouveaux] };
+      nonRefait: $("#nonrefait").checked, photos: finales };
     dire("Enregistrement…");
     await modifier(d => {
       const i = d.pieces.findIndex(x => x.id === id);

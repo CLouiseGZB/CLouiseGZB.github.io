@@ -1,19 +1,6 @@
 {
   "pieces": [
     {
-      "id": "exemple-3",
-      "nom": "Corset en jacquard",
-      "prix": "120 €",
-      "statut": "vendue",
-      "favoris": 22,
-      "taille": "S",
-      "mesures": "",
-      "matiere": "Jacquard, doublure coton",
-      "entretien": "",
-      "photos": [],
-      "vinted": ""
-    },
-    {
       "id": "exemple-4",
       "nom": "Top noué à volants",
       "prix": "40 €",

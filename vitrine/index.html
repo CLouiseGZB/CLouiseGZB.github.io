@@ -38,6 +38,7 @@
 :root[data-theme="dark"] .theme .lune{display:none}
 
 *{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--text);font:300 1.05rem/1.7 Roboto,sans-serif;
   background-image:linear-gradient(90deg,rgba(255,255,255,.4),transparent 40%,rgba(83,33,106,.12)),
     repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 108px),
@@ -91,7 +92,7 @@ footer a{border-bottom:1px solid var(--accent)}
 
 /* Fond calme derrière les produits */
 #pieces{position:relative}
-#pieces::before{content:"";position:absolute;inset:0 -100vw;background:var(--bg);z-index:-1;opacity:.85}
+#pieces::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);opacity:.85}
 .piece{cursor:pointer}
 .piece:hover .photo{outline-style:solid}
 .taille{text-transform:none;letter-spacing:0;font-size:.95rem}

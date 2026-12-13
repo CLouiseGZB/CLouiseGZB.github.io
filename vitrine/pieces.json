@@ -1,19 +1,6 @@
 {
   "pieces": [
     {
-      "id": "exemple-4",
-      "nom": "Top noué à volants",
-      "prix": "40 €",
-      "statut": "vendue",
-      "favoris": 5,
-      "taille": "M",
-      "mesures": "",
-      "matiere": "Viscose",
-      "entretien": "",
-      "photos": [],
-      "vinted": ""
-    },
-    {
       "id": "sac-baguette-tartan-mxjk47w5",
       "nom": "Sac baguette tartan",
       "prix": "25€",

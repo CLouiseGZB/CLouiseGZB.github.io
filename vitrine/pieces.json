@@ -1,19 +1,6 @@
 {
   "pieces": [
     {
-      "id": "exemple-2",
-      "nom": "Jupe portefeuille en lin",
-      "prix": "55 €",
-      "statut": "disponible",
-      "favoris": 8,
-      "taille": "S/M (ajustable)",
-      "mesures": "Tour de taille 68 à 80 cm, longueur 72 cm",
-      "matiere": "Lin lavé",
-      "entretien": "Lavage à 30 °C, repassage doux",
-      "photos": [],
-      "vinted": "https://www.vinted.fr/"
-    },
-    {
       "id": "exemple-3",
       "nom": "Corset en jacquard",
       "prix": "120 €",

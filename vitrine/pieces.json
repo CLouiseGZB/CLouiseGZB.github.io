@@ -58,16 +58,23 @@
       "prix": "25€",
       "statut": "disponible",
       "favoris": 5,
+      "categories": [
+        "Sacs & pochettes"
+      ],
+      "matieres": [
+        "Tartan (écossais)"
+      ],
       "taille": "",
       "mesures": "",
       "matiere": "Polyviscose",
       "entretien": "Lavage : En machine à 30 °C ou 40 °C, programme normal ou délicat, de préférence sur l'envers pour préserver l'intensité des couleurs. Séchage : Séchage à l'air libre conseillé pour éviter un léger rétrécissement (le coton peut bouger au sèche-linge). Repassage : Fer chaud (programme coton) avec vapeur, idéalement sur l'envers.",
+      "vinted": "https://www.vinted.fr/items/1425119926-sac-a-main-tissu-tartan",
+      "nonRefait": false,
       "photos": [
-        "images/sac-baguette-tartan-mxjk47w5-1.jpg",
+        "images/sac-baguette-tartan-mxjk47w5-mxlrkb9h-1.jpg",
         "images/sac-baguette-tartan-mxjk47w5-2.jpg",
-        "images/sac-baguette-tartan-mxjk47w5-3.jpg"
-      ],
-      "vinted": "https://www.vinted.fr/items/1425119926-sac-a-main-tissu-tartan"
+        "images/sac-baguette-tartan-mxjk47w5-mxlrkcvx-3.jpg"
+      ]
     }
   ]
 }

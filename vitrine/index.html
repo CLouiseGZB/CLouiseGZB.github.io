@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pièces uniques et créations sur mesure, faites main. Découvre les pièces disponibles ou demande la tienne.">
+<meta name="theme-color" content="#53216A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="CLouise">
+<meta property="og:title" content="CLouise · Couture &amp; customisation">
+<meta property="og:description" content="Pièces uniques et créations sur mesure, faites main. Découvre les pièces disponibles ou demande la tienne.">
+<meta property="og:url" content="https://clouisegzb.github.io/vitrine/">
+<meta property="og:image" content="https://clouisegzb.github.io/vitrine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("vitrine-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>CLouise · Couture & customisation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,6 +146,18 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .filtre-groupe b{display:block;font:500 .75rem/1 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
 .puces{display:flex;flex-wrap:wrap;gap:.5rem}
 .filtre-panneau > button{justify-self:start}
+.piece{display:flex;flex-direction:column}
+.piece .info{flex:1;display:flex;flex-direction:column}
+.piece .info .btn{margin-top:auto}
+.vide:not([hidden]){display:grid;gap:1rem;justify-items:start;background:var(--panel);border-left:4px solid var(--accent);padding:1.25rem;margin-bottom:1.75rem;max-width:36rem}
+.vide .btn{width:auto}
+#faq{display:grid;gap:.6rem;max-width:44rem}
+#faq details{background:var(--panel);border-left:4px solid var(--accent)}
+#faq summary{list-style:none;cursor:pointer;padding:.9rem 1.1rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"\f078";font:900 .8rem "Font Awesome 6 Free";color:var(--accent);transition:transform .2s}
+#faq details[open] summary::after{transform:rotate(180deg)}
+#faq details p{padding:0 1.1rem 1rem;color:var(--muted)}
 .badge{display:inline-block;margin-left:.4rem;padding:.1rem .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red)}
 .fiche .btn.partager{margin-top:.6rem;width:100%;background:transparent;border:1px solid var(--accent);cursor:pointer;font-family:inherit}
 </style>
@@ -156,6 +182,10 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   <section id="pieces">
     <h2>Pièces uniques</h2>
     <hr class="seam">
+    <div class="vide" id="vide" hidden>
+      <p>Pas de nouvelle pièce pour le moment. Elles arrivent au fil de l’inspiration : suis-moi sur Instagram pour être prévenue dès qu’il y en a une.</p>
+      <a class="btn primary" href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a>
+    </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer les pièces"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -172,17 +202,36 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
     </dl>
     <a class="btn primary" id="dm-bottom" href="#">Écris-moi sur Instagram</a>
   </section>
+
+  <section id="infos">
+    <h2>Infos pratiques</h2>
+    <hr class="seam">
+    <div id="faq"></div>
+  </section>
 </div>
 
 <dialog id="fiche"><button class="fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="fiche" id="fiche-contenu"></div></dialog>
 
-<footer class="wrap">Créations faites main par Louisiane, <a href="https://www.instagram.com/clouisegzb/"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a></footer>
+<footer class="wrap"><a href="#infos">Infos pratiques</a> · Créations faites main par Louisiane, <a href="https://www.instagram.com/clouisegzb/"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a></footer>
 
 <script>
 /* ============================================================
    TES RÉGLAGES : modifie seulement cette partie
    ============================================================ */
 const INSTAGRAM = "clouisegzb";
+
+/* Questions fréquentes : modifie les textes ici (q = question, r = réponse) */
+const FAQ = [
+  { q: "Comment acheter une pièce ?", r: "Chaque pièce disponible a son annonce sur Vinted. Le bouton « Acheter sur Vinted » t’y emmène : le paiement et la protection acheteur sont gérés par Vinted." },
+  { q: "Comment se passe la livraison ?", r: "Les pièces sont expédiées avec les modes de livraison proposés par Vinted (point relais, domicile…). Les frais et les délais sont indiqués sur l’annonce. Une remise en main propre est aussi possible à Paris ou à Asnières-sur-Seine, à convenir ensemble." },
+  { q: "Comment commander une pièce sur mesure ?", r: "Remplis le formulaire de demande sur mesure : il prépare un message à m’envoyer sur Instagram. Je te réponds avec un devis, puis nous validons ensemble le modèle, le tissu et les mesures avant de commencer." },
+  { q: "Quels sont les délais pour le sur-mesure ?", r: "Compte en général 2 à 4 semaines, selon la complexité de la pièce. Je te donne un délai précis dans le devis." },
+  { q: "À quoi sert l’acompte ?", r: "Quand c’est moi qui fournis le tissu, un acompte est demandé pour lancer l’achat. Son montant est précisé dans le devis, et il n’est plus remboursable une fois le tissu acheté." },
+  { q: "Puis-je faire ajuster ma pièce ?", r: "Si quelque chose ne te va pas à la réception, dis-le-moi : on regarde ensemble ce qui est possible." },
+  { q: "Puis-je échanger ou retourner une pièce ?", r: "Si tu as acheté via Vinted, un litige se règle directement sur la plateforme, selon ses règles. Si la pièce t’a été remise en main propre, le retour se fait aussi en main propre, avec un remboursement par virement ou par Wero. Les pièces sur mesure, réalisées selon tes mesures et tes choix, ne sont en principe ni reprises ni échangées : c’est pourquoi nous validons chaque détail avant la découpe." },
+  { q: "Comment entretenir mes pièces ?", r: "La fiche de chaque pièce indique sa matière et son entretien. En général : lavage doux à basse température, à l’envers, et séchage à l’air libre pour préserver les couleurs et les broderies." }
+];
+document.getElementById("faq").innerHTML = FAQ.map(f => `<details><summary>${f.q}</summary><p>${f.r}</p></details>`).join("");
 
 /* Les pièces ne sont plus ici : elles vivent dans pieces.json,
    que tu modifies depuis ton téléphone avec admin.html.
@@ -280,7 +329,7 @@ function construireFiltres(){
   zone.appendChild(panneau);
 }
 function afficher(PIECES){
-grid.innerHTML = PIECES.length ? "" : "Aucune pièce ne correspond à ce filtre.";
+grid.innerHTML = PIECES.length ? "" : (TOUTES.length ? "Aucune pièce ne correspond à ce filtre." : "");
 [...PIECES]
   .sort(comparer)
   .forEach(p => {
@@ -305,6 +354,7 @@ fetch("pieces.json", { cache:"no-store" })
   .then(r => r.json())
   .then(d => {
     TOUTES = d.pieces || []; TRI = d.tri || "favoris";
+    document.getElementById("vide").hidden = TOUTES.some(p => p.statut !== "vendue");
     construireFiltres(); filtrer();
     const lien = TOUTES.find(x => x.id === location.hash.slice(1));
     if (lien) ouvrir(lien);

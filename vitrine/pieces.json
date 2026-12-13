@@ -48,6 +48,30 @@
         "images/sac-inspiration-cabas-en-madras-mxlselh1-mxlseolc-3.jpg",
         "images/sac-inspiration-cabas-en-madras-mxlselh1-mxlseq42-4.jpg"
       ]
+    },
+    {
+      "id": "pochette-pour-protection-periodique-mxlsovnn",
+      "nom": "Pochette pour protection périodique",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 4,
+      "categories": [
+        "Sacs & pochettes"
+      ],
+      "matieres": [
+        "Tartan (écossais)"
+      ],
+      "taille": "",
+      "mesures": "",
+      "matiere": "Flanelle",
+      "entretien": "Lavage : En machine à 30 °C ou 40 °C, programme normal ou délicat, de préférence sur l'envers pour préserver l'intensité des couleurs. Séchage : Séchage à l'air libre conseillé pour éviter un léger rétrécissement (le coton peut bouger au sèche-linge). Repassage : Fer chaud (programme coton) avec vapeur, idéalement sur l'envers.",
+      "vinted": "https://www.vinted.fr/items/1442652767-pochette-faite-main-motif-ecossais",
+      "nonRefait": false,
+      "photos": [
+        "images/pochette-pour-protection-periodique-mxlsovnn-mxlsovnn-1.jpg",
+        "images/pochette-pour-protection-periodique-mxlsovnn-mxlsoxga-2.jpg",
+        "images/pochette-pour-protection-periodique-mxlsovnn-mxlsoz4w-3.jpg"
+      ]
     }
   ]
 }

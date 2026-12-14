@@ -191,6 +191,29 @@
         "images/chouchou-en-wax-vert-anis-et-bordeaux-mxnfspyc-mxnfsrp1-2.jpg",
         "images/chouchou-en-wax-vert-anis-et-bordeaux-mxnfspyc-mxnfstar-3.jpg"
       ]
+    },
+    {
+      "id": "chouchou-en-wax-bleu-et-orange-mxnfx6v4",
+      "nom": "Chouchou en wax bleu et orange",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Wax"
+      ],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "Polyester",
+      "entretien": "Lavage : À la main ou en machine à 30 °C max dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver la fibre et l'élastique. Séchage : À l'air libre (séchage rapide). Repassage : Fer doux uniquement (programme synthétique) ou vapeur légère à distance, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11207657320-chouchou-fait-main-en-tissu-wax-raye-bleu-orange",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-en-wax-bleu-et-orange-mxnfx6v4-mxnfx6v4-1.jpg",
+        "images/chouchou-en-wax-bleu-et-orange-mxnfx6v4-mxnfx8fs-2.jpg"
+      ]
     }
   ]
 }

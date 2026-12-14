@@ -144,6 +144,29 @@
         "images/chouchou-tartan-vert-fonce-mxnfikac-mxnfikac-1.jpg",
         "images/chouchou-tartan-vert-fonce-mxnfikac-mxnfimid-2.jpg"
       ]
+    },
+    {
+      "id": "chouchou-en-wax-vert-et-jaune-mxnflyqq",
+      "nom": "Chouchou en wax vert et jaune",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Wax"
+      ],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. ​Séchage : À l'air libre, à l'ombre. ​Repassage : Fer doux/moyen avec pattemouille ou vapeur légère, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11207605598-chouchou-fait-main-en-tissu-wax-vert-jaune-blanc-noir",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-en-wax-vert-et-jaune-mxnflyqq-mxnflyqq-1.jpg",
+        "images/chouchou-en-wax-vert-et-jaune-mxnflyqq-mxnfm0zi-2.jpg"
+      ]
     }
   ]
 }

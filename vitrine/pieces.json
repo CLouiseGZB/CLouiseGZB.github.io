@@ -121,6 +121,29 @@
         "images/chouchou-en-wax-violet-mxnfeqrj-mxnfeqrk-1.jpg",
         "images/chouchou-en-wax-violet-mxnfeqrj-mxnfesut-2.jpg"
       ]
+    },
+    {
+      "id": "chouchou-tartan-vert-fonce-mxnfikac",
+      "nom": "Chouchou tartan vert foncé",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Tartan (écossais)"
+      ],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "Flanelle",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. Séchage : À l'air libre, à l'ombre. Repassage : Fer doux/moyen avec pattemouille ou vapeur légère, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11207551946-chouchou-fait-main-tartan-vert-sapin-blanc-jaune",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-tartan-vert-fonce-mxnfikac-mxnfikac-1.jpg",
+        "images/chouchou-tartan-vert-fonce-mxnfikac-mxnfimid-2.jpg"
+      ]
     }
   ]
 }

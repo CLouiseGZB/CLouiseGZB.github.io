@@ -84,14 +84,14 @@ h2{font:400 1.9rem/1.2 "Trajan Pro",Cinzel,serif;letter-spacing:.2rem;text-trans
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:2rem}
 .piece{background:var(--panel);padding:.75rem;border-left:4px solid var(--accent);backdrop-filter:blur(6px)}
-.piece.vendue{border-left-color:var(--red)}
+.piece.vendu{border-left-color:var(--red)}
 .photo{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;background:rgba(83,33,106,.15);
   outline:1px dashed var(--accent);outline-offset:-8px}
-.piece.vendue .photo{filter:grayscale(.7)}
+.piece.vendu .photo{filter:grayscale(.7)}
 .info{padding:1rem .25rem .25rem}
 .info h3{font-weight:500;font-size:1.1rem;letter-spacing:.02em}
 .meta{color:var(--muted);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:.15rem 0 1rem}
-.piece.vendue .meta{color:var(--red)}
+.piece.vendu .meta{color:var(--red)}
 .piece .btn{text-align:center;background:transparent;border:1px solid var(--accent);border-left-width:4px}
 .piece .btn.primary{background:var(--violet);border-color:var(--violet)}
 
@@ -236,11 +236,11 @@ document.getElementById("faq").innerHTML = FAQ.map(f => `<details><summary>${f.q
 /* Les pièces ne sont plus ici : elles vivent dans pieces.json,
    que tu modifies depuis ton téléphone avec admin.html.
    Rappel des champs, pour mémoire :
-   statut  : "disponible" ou "vendue"
+   statut  : "disponible" ou "vendu"
    photos  : liste de chemins (la première sert de couverture), ex. ["images/veste-1.jpg","images/veste-dos.jpg"]
    mesures : mesures à plat, en texte libre
    favoris : nombre de favoris sur l'annonce Vinted (à mettre à jour à la main).
-             Les pièces sont affichées de la plus aimée à la moins aimée, les vendues à la fin.
+             Les pièces sont affichées de la plus aimée à la moins aimée, les vendus à la fin.
    vinted  : lien de l'annonce précise (seulement si disponible) */
 
 /* ============================================================ */
@@ -250,7 +250,7 @@ document.getElementById("dm-header").href = "commande.html";
 document.getElementById("dm-bottom").href = "commande.html";
 document.getElementById("dm-bottom").textContent = "Faire une demande sur mesure";
 
-const cta = p => p.statut === "vendue"
+const cta = p => p.statut === "vendu"
   ? `<a class="btn" href="commande.html?modele=${encodeURIComponent(p.nom)}">La commander sur mesure</a>`
   : `<a class="btn primary" href="${p.vinted}" target="_blank" rel="noopener">Acheter sur Vinted</a>`;
 const visuel = (src, cls, alt) => src
@@ -286,7 +286,7 @@ const dialog = document.getElementById("fiche");
 const contenu = document.getElementById("fiche-contenu");
 
 let TOUTES = [], TRI = "favoris", PANNEAU_OUVERT = false; const F = { cat: "", mat: "", taille: "" };
-const comparer = (a, b) => TRI === "manuel" ? 0 : (a.statut === "vendue") - (b.statut === "vendue") || (b.favoris || 0) - (a.favoris || 0);
+const comparer = (a, b) => TRI === "manuel" ? 0 : (a.statut === "vendu") - (b.statut === "vendu") || (b.favoris || 0) - (a.favoris || 0);
 const GROUPES = [
   ["cat", "Catégories", p => p.categories || (p.categorie ? [p.categorie] : [])],
   ["mat", "Matières", p => p.matieres || []],
@@ -333,14 +333,14 @@ grid.innerHTML = PIECES.length ? "" : (TOUTES.length ? "Aucune pièce ne corresp
 [...PIECES]
   .sort(comparer)
   .forEach(p => {
-  const vendue = p.statut === "vendue";
+  const vendu = p.statut === "vendu";
   const card = document.createElement("article");
-  card.className = "piece" + (vendue ? " vendue" : "");
+  card.className = "piece" + (vendu ? " vendu" : "");
   card.tabIndex = 0;
   card.innerHTML = `${carrousel(p, "photo")}
     <div class="info">
       <h3>${p.nom}</h3>
-      <p class="meta">${vendue ? "Vendue" : p.prix}${p.nonRefait ? '<span class="badge">Rupture de stock</span>' : ""}${p.taille ? ` · <span class="taille">Taille ${p.taille}</span>` : ""}</p>
+      <p class="meta">${vendu ? "Vendu" : p.prix}${p.nonRefait ? '<span class="badge">Rupture de stock</span>' : ""}${p.taille ? ` · <span class="taille">Taille ${p.taille}</span>` : ""}</p>
       ${cta(p)}
     </div>`;
   brancher(card);
@@ -354,7 +354,7 @@ fetch("pieces.json", { cache:"no-store" })
   .then(r => r.json())
   .then(d => {
     TOUTES = d.pieces || []; TRI = d.tri || "favoris";
-    document.getElementById("vide").hidden = TOUTES.some(p => p.statut !== "vendue");
+    document.getElementById("vide").hidden = TOUTES.some(p => p.statut !== "vendu");
     construireFiltres(); filtrer();
     const lien = TOUTES.find(x => x.id === location.hash.slice(1));
     if (lien) ouvrir(lien);
@@ -362,13 +362,13 @@ fetch("pieces.json", { cache:"no-store" })
   .catch(() => { grid.textContent = "Les pièces n’ont pas pu être chargées."; });
 
 function ouvrir(p){
-  const vendue = p.statut === "vendue";
+  const vendu = p.statut === "vendu";
   const lignes = [["Taille", p.taille], ["Mesures", p.mesures], ["Matière", p.matiere], ["Entretien", p.entretien]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   contenu.innerHTML = `<div>${carrousel(p, "main")}</div>
     <div>
       <h3>${p.nom}</h3>
-      <p class="prix">${vendue ? "Vendue · disponible sur commande" : p.prix}</p>
+      <p class="prix">${vendu ? "Vendu · disponible sur commande" : p.prix}</p>
       <dl>${lignes}</dl>
       ${p.nonRefait ? '<p class="meta" style="color:var(--red)">Modèle en rupture de stock</p>' : ""}
       ${cta(p)}

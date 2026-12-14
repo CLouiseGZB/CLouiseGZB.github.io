@@ -53,7 +53,7 @@ button:disabled{opacity:.5}
 .piece .actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
 .piece .actions input{width:4.5rem;padding:.5rem}
 .piece .actions button{padding:.55rem .7rem;font-size:.75rem}
-.vendue-tag{color:var(--red)}
+.vendu-tag{color:var(--red)}
 #photos-existantes{align-items:flex-start}
 #photos-existantes button{padding:.3rem .4rem;font-size:.75rem;letter-spacing:0}
 .check{display:flex;gap:.6rem;align-items:center;color:var(--text);font-size:1rem}
@@ -107,7 +107,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
     <div class="apercu" id="apercu"></div>
 
     <label for="nom">Nom</label><input id="nom" placeholder="Veste customisée brodée">
-    <div><label for="statut-champ">Statut</label><select id="statut-champ"><option value="disponible">Disponible</option><option value="vendue">Vendue</option></select></div>
+    <div><label for="statut-champ">Statut</label><select id="statut-champ"><option value="disponible">Disponible</option><option value="vendu">Vendu</option></select></div>
     <label>Catégories (une ou plusieurs)</label>
     <div class="chips" id="chips-cat"></div>
     <div class="ajout"><input id="new-cat" placeholder="Nouvelle catégorie"><button type="button" id="add-cat">Ajouter</button></div>
@@ -244,16 +244,16 @@ function afficherListe(){
   if (!pieces.length) { liste.innerHTML = "<small>Aucune pièce pour l’instant.</small>"; return; }
   liste.innerHTML = "";
   pieces.forEach(p => {
-    const vendue = p.statut === "vendue";
+    const vendu = p.statut === "vendu";
     const el = document.createElement("div"); el.className = "piece";
     const photo = p.photos && p.photos[0] ? `style="background-image:url('${p.photos[0]}')"` : "";
     el.innerHTML = `<div class="vignette" ${photo}></div>
       <div><b>${p.nom}</b>
-        <small>${(p.categories || [p.categorie]).filter(Boolean).join(", ") || "—"} · ${p.prix || ""} · <span class="${vendue ? "vendue-tag" : ""}">${vendue ? "Vendue" : "Disponible"}</span>${p.nonRefait ? " · rupture de stock" : ""}</small>
+        <small>${(p.categories || [p.categorie]).filter(Boolean).join(", ") || "—"} · ${p.prix || ""} · <span class="${vendu ? "vendu-tag" : ""}">${vendu ? "Vendu" : "Disponible"}</span>${p.nonRefait ? " · rupture de stock" : ""}</small>
         <div class="actions">
           <label style="margin:0">♥ <input type="number" min="0" inputmode="numeric" value="${p.favoris || 0}" aria-label="Favoris"></label>
           <button type="button" data-a="modifier"><i class="fa-solid fa-pen" aria-hidden="true"></i> Modifier</button>
-          <button type="button" data-a="statut">${vendue ? "Remettre dispo" : "Marquer vendue"}</button>
+          <button type="button" data-a="statut">${vendu ? "Remettre dispo" : "Marquer vendu"}</button>
           <button type="button" class="ordre" data-a="-1" aria-label="Monter"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
           <button type="button" class="ordre" data-a="1" aria-label="Descendre"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
           <button type="button" data-a="supprimer"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button>
@@ -262,7 +262,7 @@ function afficherListe(){
       agir(d => { d.pieces.find(x => x.id === p.id).favoris = Number(ev.target.value) || 0; }, `Favoris : ${p.nom}`, "Favoris mis à jour."));
     el.querySelector('[data-a="modifier"]').addEventListener("click", () => editer(p));
     el.querySelector('[data-a="statut"]').addEventListener("click", () =>
-      agir(d => { const x = d.pieces.find(y => y.id === p.id); x.statut = vendue ? "disponible" : "vendue"; }, `Statut : ${p.nom}`, "Statut modifié."));
+      agir(d => { const x = d.pieces.find(y => y.id === p.id); x.statut = vendu ? "disponible" : "vendu"; }, `Statut : ${p.nom}`, "Statut modifié."));
     el.querySelectorAll(".ordre").forEach(b => b.addEventListener("click", () => {
       const delta = Number(b.dataset.a);
       agir(d => {

@@ -83,7 +83,9 @@ h1:hover{text-shadow:2px 0 rgba(64,224,208,.45),-2px 0 rgba(255,0,0,.38)}
 section{padding:2.5rem 0 4rem}
 h2{font:400 1.9rem/1.2 "Trajan Pro",Cinzel,serif;letter-spacing:.2rem;text-transform:uppercase;margin-bottom:1rem}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:2rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}}
 .piece{background:var(--panel);padding:.75rem;border-left:4px solid var(--accent);backdrop-filter:blur(6px)}
 .piece.vendu{border-left-color:var(--red)}
 .photo{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;background:rgba(83,33,106,.15);
@@ -147,6 +149,32 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .filtre-groupe b{display:block;font:500 .75rem/1 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
 .puces{display:flex;flex-wrap:wrap;gap:.5rem}
 .filtre-panneau > button{justify-self:start}
+.filtre-groupe{border-top:1px solid rgba(83,33,106,.25);padding-top:.6rem}
+.filtre-groupe summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font:500 .8rem/1.4 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.filtre-groupe summary::-webkit-details-marker{display:none}
+.filtre-groupe summary::after{content:"\f078";font:900 .7rem "Font Awesome 6 Free";transition:transform .2s}
+.filtre-groupe[open] summary::after{transform:rotate(180deg)}
+.filtre-groupe .puces{margin-top:.6rem}
+.filtres .actif{border-left-color:var(--accent);background:var(--panel-hover)}
+@media (max-width:639px){
+  .piece{padding:.45rem}
+  .photo{outline-offset:-5px}
+  .info{padding:.65rem .15rem .15rem}
+  .info h3{font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{font-size:.68rem;letter-spacing:.04em;margin:.2rem 0 .7rem}
+  .piece .btn{padding:.55rem .4rem;font-size:.68rem;letter-spacing:.04em;line-height:1.3}
+  .fleche{width:1.9rem;height:1.9rem;font-size:.8rem}
+  .points{bottom:.45rem}
+  .badge{margin-left:0;display:block;width:max-content;margin-top:.2rem}
+}
+.pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem;margin-top:2.5rem}
+.pagination button{min-width:2.5rem;height:2.5rem;padding:0 .7rem;background:var(--panel);border:1px solid transparent;color:var(--text);
+  font:500 .9rem Roboto,sans-serif;cursor:pointer}
+.pagination button:hover:not(:disabled){background:var(--panel-hover)}
+.pagination button[aria-current="page"]{background:var(--violet);color:#fff}
+.pagination button:disabled{opacity:.4;cursor:default}
+.pagination span{color:var(--muted)}
 .piece{display:flex;flex-direction:column}
 .piece .info{flex:1;display:flex;flex-direction:column}
 .piece .info .btn{margin-top:auto}
@@ -189,6 +217,7 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
     </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer les pièces"></div>
     <div class="grid" id="grid"></div>
+    <nav class="pagination" id="pagination" aria-label="Pagination des pièces"></nav>
   </section>
 
   <section class="surmesure" id="sur-mesure">
@@ -287,7 +316,8 @@ const grid = document.getElementById("grid");
 const dialog = document.getElementById("fiche");
 const contenu = document.getElementById("fiche-contenu");
 
-let TOUTES = [], TRI = "favoris", PANNEAU_OUVERT = false; const F = { cat: "", mat: "", taille: "" };
+let TOUTES = [], TRI = "favoris", PANNEAU_OUVERT = false, FILTREES = [], PAGE = 1; const GROUPES_OUVERTS = new Set();
+const parPage = () => matchMedia("(min-width:1000px)").matches ? 12 : matchMedia("(min-width:640px)").matches ? 9 : 8; const F = { cat: "", mat: "", taille: "" };
 const comparer = (a, b) => TRI === "manuel" ? 0 : estVendu(a) - estVendu(b) || (b.favoris || 0) - (a.favoris || 0);
 const GROUPES = [
   ["cat", "Catégories", p => p.categories || (p.categorie ? [p.categorie] : [])],
@@ -295,7 +325,7 @@ const GROUPES = [
   ["taille", "Tailles", p => p.taille ? [p.taille] : []]
 ];
 const garde = (p, sauf) => GROUPES.every(([k, , lire]) => k === sauf || !F[k] || lire(p).includes(F[k]));
-function filtrer(){ afficher(TOUTES.filter(p => garde(p))); }
+function filtrer(){ PAGE = 1; FILTREES = TOUTES.filter(p => garde(p)); afficher(FILTREES); }
 function construireFiltres(){
   const zone = document.getElementById("filtres"); zone.innerHTML = "";
   const groupes = GROUPES.map(([k, titre, lire]) => ({ k, titre, lire, valeurs: [...new Set(TOUTES.flatMap(lire))] }))
@@ -306,11 +336,21 @@ function construireFiltres(){
   bouton.setAttribute("aria-expanded", PANNEAU_OUVERT);
   bouton.innerHTML = `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrer${actifs ? ` (${actifs})` : ""}`;
   bouton.addEventListener("click", () => { PANNEAU_OUVERT = !PANNEAU_OUVERT; construireFiltres(); });
+  bouton.classList.toggle("actif", actifs > 0);
   zone.appendChild(bouton);
+  GROUPES.forEach(([k]) => { if (!F[k]) return;
+    const t = document.createElement("button"); t.type = "button"; t.className = "actif";
+    t.innerHTML = `${k === "taille" ? "Taille " : ""}${F[k]} <i class="fa-solid fa-xmark" aria-hidden="true"></i>`;
+    t.setAttribute("aria-label", `Retirer le filtre ${F[k]}`);
+    t.addEventListener("click", () => { F[k] = ""; construireFiltres(); filtrer(); });
+    zone.appendChild(t);
+  });
   const panneau = document.createElement("div"); panneau.className = "filtre-panneau"; panneau.hidden = !PANNEAU_OUVERT;
   groupes.forEach(g => {
-    const bloc = document.createElement("div"); bloc.className = "filtre-groupe";
-    bloc.innerHTML = `<b>${g.titre}</b><div class="puces"></div>`;
+    const bloc = document.createElement("details"); bloc.className = "filtre-groupe";
+    bloc.open = GROUPES_OUVERTS.has(g.k);
+    bloc.addEventListener("toggle", () => { if (bloc.open) GROUPES_OUVERTS.add(g.k); else GROUPES_OUVERTS.delete(g.k); });
+    bloc.innerHTML = `<summary>${g.titre}${F[g.k] ? " · " + F[g.k] : ""}</summary><div class="puces"></div>`;
     g.valeurs.forEach(v => {
       const n = TOUTES.filter(p => garde(p, g.k) && g.lire(p).includes(v)).length;
       if (!n && F[g.k] !== v) return;
@@ -332,8 +372,11 @@ function construireFiltres(){
 }
 function afficher(PIECES){
 grid.innerHTML = PIECES.length ? "" : (TOUTES.length ? "Aucune pièce ne correspond à ce filtre." : "");
-[...PIECES]
-  .sort(comparer)
+const triees = [...PIECES].sort(comparer);
+const pp = parPage();
+const nb = Math.max(1, Math.ceil(triees.length / pp));
+PAGE = Math.min(PAGE, nb);
+triees.slice((PAGE - 1) * pp, PAGE * pp)
   .forEach(p => {
   const vendu = estVendu(p);
   const card = document.createElement("article");
@@ -350,6 +393,27 @@ grid.innerHTML = PIECES.length ? "" : (TOUTES.length ? "Aucune pièce ne corresp
   card.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target === card) ouvrir(p); });
   grid.appendChild(card);
 });
+majPagination(nb);
+}
+let PP = parPage();
+addEventListener("resize", () => { const n = parPage(); if (n !== PP) { PP = n; afficher(FILTREES); } });
+function majPagination(nb){
+  const nav = document.getElementById("pagination"); nav.innerHTML = "";
+  if (nb <= 1) return;
+  const aller = n => { PAGE = n; afficher(FILTREES); document.getElementById("pieces").scrollIntoView({ behavior: "smooth" }); };
+  const bouton = (html, n, { actif = false, off = false, label = "" } = {}) => {
+    const b = document.createElement("button"); b.type = "button"; b.innerHTML = html; b.disabled = off;
+    if (label) b.setAttribute("aria-label", label);
+    if (actif) b.setAttribute("aria-current", "page");
+    b.addEventListener("click", () => aller(n)); nav.appendChild(b);
+  };
+  bouton('<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>', PAGE - 1, { off: PAGE === 1, label: "Page précédente" });
+  const nums = [...new Set([1, PAGE - 1, PAGE, PAGE + 1, nb].filter(n => n >= 1 && n <= nb))].sort((a, b) => a - b);
+  nums.forEach((n, i) => {
+    if (i && n - nums[i - 1] > 1) nav.insertAdjacentHTML("beforeend", '<span aria-hidden="true">…</span>');
+    bouton(String(n), n, { actif: n === PAGE, label: `Page ${n}` });
+  });
+  bouton('<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>', PAGE + 1, { off: PAGE === nb, label: "Page suivante" });
 }
 
 fetch("pieces.json", { cache:"no-store" })

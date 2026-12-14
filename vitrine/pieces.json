@@ -250,6 +250,12 @@
       "photo": "images/cliente-mxnw86a0.jpg",
       "legende": "Satorius - Bermuda en wax",
       "texte": "Bon travail !"
+    },
+    {
+      "id": "cliente-mxnwag3k",
+      "photo": "images/cliente-mxnwag3k.jpg",
+      "legende": "Jérémy - Short en wax",
+      "texte": "Parfait !"
     }
   ]
 }

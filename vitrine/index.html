@@ -173,6 +173,17 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   .piece .btn.primary{white-space:nowrap}
 }
 .piece .btn:not(.primary){white-space:nowrap}
+.pied{padding:2.5rem 1.25rem 3.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem}
+.pied .seam{flex:0 0 100%;width:100%;margin:0 0 .5rem}
+.pied-marque{margin:0}
+.pied-liens{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.pied-liens a{padding:.2rem 0}
+@media (max-width:639px){
+  .pied{flex-direction:column;align-items:center;text-align:center;gap:1.25rem}
+  .pied .seam{flex:none;margin:0 auto .25rem;width:6rem}
+  .pied-liens{justify-content:center;gap:.4rem 1.25rem}
+  .pied-liens a{padding:.45rem 0}
+}
 .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem;margin-top:2.5rem}
 .pagination button{min-width:2.5rem;height:2.5rem;padding:0 .7rem;background:var(--panel);border:1px solid transparent;color:var(--text);
   font:500 .9rem Roboto,sans-serif;cursor:pointer}
@@ -185,7 +196,7 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .piece .info .btn{margin-top:auto}
 .vide:not([hidden]){display:grid;gap:1rem;justify-items:start;background:var(--panel);border-left:4px solid var(--accent);padding:1.25rem;margin-bottom:1.75rem;max-width:36rem}
 .vide .btn{width:auto}
-#faq{display:grid;gap:.6rem;max-width:44rem}
+#faq{display:grid;gap:.6rem}
 #faq details{background:var(--panel);border-left:4px solid var(--accent)}
 #faq summary{list-style:none;cursor:pointer;padding:.9rem 1.1rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem;align-items:center}
 #faq summary::-webkit-details-marker{display:none}
@@ -247,7 +258,16 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 
 <dialog id="fiche"><button class="fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="fiche" id="fiche-contenu"></div></dialog>
 
-<footer class="wrap"><a href="#infos">Infos pratiques</a> · Créations faites main par Louisiane, <a href="https://www.instagram.com/clouisegzb/"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a></footer>
+<footer class="pied wrap">
+  <hr class="seam">
+  <p class="pied-marque">Créations faites main par Louisiane</p>
+  <nav class="pied-liens" aria-label="Liens du pied de page">
+    <a href="#pieces">Pièces</a>
+    <a href="#sur-mesure">Sur mesure</a>
+    <a href="#infos">Infos pratiques</a>
+    <a href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a>
+  </nav>
+</footer>
 
 <script>
 /* ============================================================

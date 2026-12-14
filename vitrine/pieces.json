@@ -214,6 +214,26 @@
         "images/chouchou-en-wax-bleu-et-orange-mxnfx6v4-mxnfx6v4-1.jpg",
         "images/chouchou-en-wax-bleu-et-orange-mxnfx6v4-mxnfx8fs-2.jpg"
       ]
+    },
+    {
+      "id": "chouchou-vichy-noir-et-blanc-mxngznfl",
+      "nom": "Chouchou vichy noir et blanc",
+      "prix": "5€",
+      "statut": "vendue",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. Séchage : À l'air libre, à l'ombre. Repassage : Fer doux/moyen avec pattemouille ou vapeur légère, sans écraser l'élastique.",
+      "vinted": "",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-vichy-noir-et-blanc-mxngznfl-mxngznfl-1.jpg"
+      ]
     }
   ]
 }

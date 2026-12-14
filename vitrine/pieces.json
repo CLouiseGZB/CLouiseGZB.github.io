@@ -72,6 +72,32 @@
         "images/pochette-pour-protection-periodique-mxlsovnn-mxlsoxga-2.jpg",
         "images/pochette-pour-protection-periodique-mxlsovnn-mxlsoz4w-3.jpg"
       ]
+    },
+    {
+      "id": "chouchou-en-madras-rose-et-bleu-mxnfayaz",
+      "nom": "Chouchou en madras rose et bleu",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Madras"
+      ],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. Séchage : À l'air libre, à l'ombre. Repassage : Fer doux/moyen avec pattemouille ou vapeur légère, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11207363641-chouchou-fait-main-en-madras-colore-rose-violet-bleu",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfayaz-1.jpg",
+        "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb0k6-2.jpg",
+        "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb3ef-3.jpg",
+        "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb5dq-4.jpg",
+        "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb7cs-5.jpg"
+      ]
     }
   ]
 }

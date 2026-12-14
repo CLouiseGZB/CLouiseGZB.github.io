@@ -256,6 +256,12 @@
       "photo": "images/cliente-mxnwag3k.jpg",
       "legende": "Jérémy - Short en wax",
       "texte": "Parfait !"
+    },
+    {
+      "id": "cliente-mxnwljya",
+      "photo": "images/cliente-mxnwljya.jpg",
+      "legende": "Christina - Tote bag pop art afro",
+      "texte": "Trop contente il me sera bien pratique !"
     }
   ]
 }

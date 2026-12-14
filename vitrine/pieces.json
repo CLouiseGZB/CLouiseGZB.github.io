@@ -237,5 +237,13 @@
         "images/chouchou-vichy-noir-et-blanc-mxngznfl-mxngznfl-1.jpg"
       ]
     }
+  ],
+  "clientes": [
+    {
+      "id": "cliente-mxnw26dp",
+      "photo": "images/cliente-mxnw26dp.jpg",
+      "legende": "Annia - Manique en madras",
+      "texte": "Merci fini le système D !"
+    }
   ]
 }

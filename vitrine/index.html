@@ -168,6 +168,11 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   .points{bottom:.45rem}
   .badge{margin-left:0;display:block;width:max-content;margin-top:.2rem}
 }
+@media (min-width:800px){
+  .piece .btn{font-size:.8rem;letter-spacing:.05em;padding:.7rem .5rem}
+  .piece .btn.primary{white-space:nowrap}
+}
+.piece .btn:not(.primary){white-space:nowrap}
 .pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem;margin-top:2.5rem}
 .pagination button{min-width:2.5rem;height:2.5rem;padding:0 .7rem;background:var(--panel);border:1px solid transparent;color:var(--text);
   font:500 .9rem Roboto,sans-serif;cursor:pointer}
@@ -281,8 +286,8 @@ document.getElementById("dm-bottom").href = "commande.html";
 document.getElementById("dm-bottom").textContent = "Faire une demande sur mesure";
 
 const estVendu = p => p.statut === "vendu";
-const cta = p => estVendu(p)
-  ? `<a class="btn" href="commande.html?modele=${encodeURIComponent(p.nom)}">La commander sur mesure</a>`
+const cta = (p, court = false) => estVendu(p)
+  ? `<a class="btn" href="commande.html?modele=${encodeURIComponent(p.nom)}">${court ? "Sur mesure" : "La commander sur mesure"}</a>`
   : `<a class="btn primary" href="${p.vinted}" target="_blank" rel="noopener">Acheter sur Vinted</a>`;
 const visuel = (src, cls, alt) => src
   ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy">`
@@ -302,7 +307,10 @@ const carrousel = (p, cls) => {
 function brancher(racine){
   racine.querySelectorAll(".carrousel").forEach(c => {
     const piste = c.querySelector(".piste"), pts = [...c.querySelectorAll(".points i")];
-    const aller = d => piste.scrollBy({ left: d * piste.clientWidth, behavior: "smooth" });
+    const aller = d => {
+      const n = pts.length, i = Math.round(piste.scrollLeft / piste.clientWidth), j = (i + d + n) % n;
+      piste.scrollTo({ left: j * piste.clientWidth, behavior: "smooth" });
+    };
     c.querySelector(".prec").addEventListener("click", () => aller(-1));
     c.querySelector(".suiv").addEventListener("click", () => aller(1));
     piste.addEventListener("scroll", () => {
@@ -386,7 +394,7 @@ triees.slice((PAGE - 1) * pp, PAGE * pp)
     <div class="info">
       <h3>${p.nom}</h3>
       <p class="meta">${vendu ? "Vendu" : p.prix}${p.nonRefait ? '<span class="badge">Rupture de stock</span>' : ""}${p.taille ? ` · <span class="taille">Taille ${p.taille}</span>` : ""}</p>
-      ${cta(p)}
+      ${cta(p, true)}
     </div>`;
   brancher(card);
   card.addEventListener("click", ev => { if (!ev.target.closest("a, button")) ouvrir(p); });

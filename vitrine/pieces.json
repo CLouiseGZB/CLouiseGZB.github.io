@@ -98,6 +98,29 @@
         "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb5dq-4.jpg",
         "images/chouchou-en-madras-rose-et-bleu-mxnfayaz-mxnfb7cs-5.jpg"
       ]
+    },
+    {
+      "id": "chouchou-en-wax-violet-mxnfeqrj",
+      "nom": "Chouchou en wax violet",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Wax"
+      ],
+      "taille": "",
+      "mesures": "5cm de largeur",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) sans trempage prolongé, ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. Séchage : À l'air libre, à l'ombre. Repassage : Fer moyen à chaud (programme coton) avec vapeur, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11207389256-chouchou-fait-main-en-tissu-wax-violet-blanc-noir",
+      "nonRefait": false,
+      "photos": [
+        "images/chouchou-en-wax-violet-mxnfeqrj-mxnfeqrk-1.jpg",
+        "images/chouchou-en-wax-violet-mxnfeqrj-mxnfesut-2.jpg"
+      ]
     }
   ]
 }

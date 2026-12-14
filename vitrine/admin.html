@@ -147,7 +147,21 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
     <div id="liste" style="margin-top:1rem"><small>Renseigne ton jeton dans les réglages pour charger la liste.</small></div>
   </section>
 
-  <dialog id="editeur" aria-label="Recadrer la photo">
+  <section>
+    <h2>Photos de clientes</h2>
+    <p style="font-size:.9rem;color:var(--muted)">Demande toujours l’accord de la cliente (par message) avant de publier sa photo.</p>
+    <label for="cl-photo">Photo</label>
+    <input id="cl-photo" type="file" accept="image/*">
+    <div class="apercu" id="cl-apercu"></div>
+    <label for="cl-legende">Légende (ex. Camille · sac baguette tartan)</label>
+    <input id="cl-legende">
+    <label for="cl-texte">Petit mot de la cliente (optionnel)</label>
+    <textarea id="cl-texte" rows="3"></textarea>
+    <button class="primary" id="cl-ajouter" type="button">Ajouter la photo</button>
+    <div id="cl-liste" style="margin-top:1rem"></div>
+  </section>
+
+<dialog id="editeur" aria-label="Recadrer la photo">
   <h2>Recadrer la photo</h2>
   <canvas id="ed-canvas" width="800" height="1000"></canvas>
   <p style="font-size:.85rem;color:var(--muted);margin-top:.4rem">Fais glisser la photo pour la placer. Le cadre est exactement celui de la vignette, et la grille t'aide à redresser.</p>
@@ -169,7 +183,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
 <script>
 const $ = s => document.querySelector(s);
 const cfg = JSON.parse(localStorage.getItem("vitrine-admin") || "{}");
-let pieces = [];
+let pieces = [], clientes = [], clBlob = null;
 const estVendu = p => p.statut === "vendu";
 
 ["token", "owner", "repo", "dir"].forEach(k => { if (cfg[k]) $("#" + k).value = cfg[k]; });
@@ -221,8 +235,8 @@ async function modifier(fn, message){
   data.pieces = data.pieces || [];
   fn(data);
   await ecrirePieces(sha, data, message);
-  pieces = data.pieces;
-  afficherListe();
+  pieces = data.pieces; clientes = data.clientes || [];
+  afficherListe(); afficherClientes();
 }
 
 /* ---------- Photos ---------- */
@@ -302,7 +316,7 @@ async function charger(){
   try {
     dire("Chargement…");
     const { data } = await lirePieces();
-    pieces = data.pieces || []; triActuel = data.tri || "favoris";
+    pieces = data.pieces || []; clientes = data.clientes || []; triActuel = data.tri || "favoris"; afficherClientes();
     afficherListe(); $("#statut").style.display = "none";
   } catch (e) { dire(e.status === 401 || e.status === 403 ? "Jeton refusé : vérifie qu’il a bien le droit « Contents : lecture et écriture » sur ce dépôt." : e.message, true); }
 }
@@ -495,7 +509,47 @@ $("#ajouter").addEventListener("click", async () => {
   btn.disabled = false;
 });
 
-rendreChips("cat"); rendreChips("mat");
+/* ---------- Photos de clientes ---------- */
+function afficherClientes(){
+  const z = $("#cl-liste"); z.innerHTML = "";
+  if (!clientes.length) { z.innerHTML = "<small>Aucune photo de cliente pour l’instant.</small>"; return; }
+  clientes.forEach(c => {
+    const el = document.createElement("div"); el.className = "piece";
+    el.innerHTML = `<div class="vignette" style="background-image:url('${c.photo}')"></div>
+      <div><b></b><small></small><div class="actions"><button type="button"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button></div></div>`;
+    el.querySelector("b").textContent = c.legende || "Sans légende";
+    el.querySelector("small").textContent = c.texte || "";
+    el.querySelector("button").addEventListener("click", () => {
+      if (!confirm("Supprimer cette photo ?")) return;
+      agir(d => { d.clientes = (d.clientes || []).filter(x => x.id !== c.id); }, "Suppression photo cliente", "Photo supprimée.");
+    });
+    z.appendChild(el);
+  });
+}
+$("#cl-photo").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  await ouvrirEditeur(f, blob => {
+    clBlob = blob; $("#cl-apercu").innerHTML = "";
+    const i = document.createElement("img"); i.src = URL.createObjectURL(blob); i.alt = "Aperçu";
+    i.style.cssText = "width:6rem;aspect-ratio:4/5;object-fit:cover"; $("#cl-apercu").appendChild(i);
+  });
+});
+$("#cl-ajouter").addEventListener("click", async () => {
+  if (!clBlob) return dire("Choisis d’abord une photo.", true);
+  if (!config().token) return dire("Renseigne d’abord ton jeton dans les réglages.", true);
+  const btn = $("#cl-ajouter"); btn.disabled = true;
+  try {
+    const c = config(), id = `cliente-${Date.now().toString(36)}`, chemin = `images/${id}.jpg`;
+    dire("Envoi de la photo…");
+    await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: "Photo cliente", content: await enBase64(clBlob) }) });
+    await modifier(d => { d.clientes = d.clientes || []; d.clientes.push({ id, photo: chemin, legende: $("#cl-legende").value.trim(), texte: $("#cl-texte").value.trim() }); }, "Nouvelle photo cliente");
+    clBlob = null; $("#cl-apercu").innerHTML = ""; $("#cl-legende").value = ""; $("#cl-texte").value = "";
+    dire("Photo ajoutée ! Visible sur le site dans quelques minutes.");
+  } catch (e) { dire(e.message, true); }
+  btn.disabled = false;
+});
+
+rendreChips("cat"); rendreChips("mat"); afficherClientes();
 charger();
 </script>
 <script>

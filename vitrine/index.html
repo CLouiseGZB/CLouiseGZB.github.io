@@ -6,6 +6,7 @@
 <meta name="description" content="Pièces uniques et créations sur mesure, faites main. Découvre les pièces disponibles ou demande la tienne.">
 <meta name="theme-color" content="#53216A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -250,7 +251,8 @@ document.getElementById("dm-header").href = "commande.html";
 document.getElementById("dm-bottom").href = "commande.html";
 document.getElementById("dm-bottom").textContent = "Faire une demande sur mesure";
 
-const cta = p => p.statut === "vendu"
+const estVendu = p => p.statut === "vendu";
+const cta = p => estVendu(p)
   ? `<a class="btn" href="commande.html?modele=${encodeURIComponent(p.nom)}">La commander sur mesure</a>`
   : `<a class="btn primary" href="${p.vinted}" target="_blank" rel="noopener">Acheter sur Vinted</a>`;
 const visuel = (src, cls, alt) => src
@@ -286,7 +288,7 @@ const dialog = document.getElementById("fiche");
 const contenu = document.getElementById("fiche-contenu");
 
 let TOUTES = [], TRI = "favoris", PANNEAU_OUVERT = false; const F = { cat: "", mat: "", taille: "" };
-const comparer = (a, b) => TRI === "manuel" ? 0 : (a.statut === "vendu") - (b.statut === "vendu") || (b.favoris || 0) - (a.favoris || 0);
+const comparer = (a, b) => TRI === "manuel" ? 0 : estVendu(a) - estVendu(b) || (b.favoris || 0) - (a.favoris || 0);
 const GROUPES = [
   ["cat", "Catégories", p => p.categories || (p.categorie ? [p.categorie] : [])],
   ["mat", "Matières", p => p.matieres || []],
@@ -333,7 +335,7 @@ grid.innerHTML = PIECES.length ? "" : (TOUTES.length ? "Aucune pièce ne corresp
 [...PIECES]
   .sort(comparer)
   .forEach(p => {
-  const vendu = p.statut === "vendu";
+  const vendu = estVendu(p);
   const card = document.createElement("article");
   card.className = "piece" + (vendu ? " vendu" : "");
   card.tabIndex = 0;
@@ -354,7 +356,7 @@ fetch("pieces.json", { cache:"no-store" })
   .then(r => r.json())
   .then(d => {
     TOUTES = d.pieces || []; TRI = d.tri || "favoris";
-    document.getElementById("vide").hidden = TOUTES.some(p => p.statut !== "vendu");
+    document.getElementById("vide").hidden = TOUTES.some(p => !estVendu(p));
     construireFiltres(); filtrer();
     const lien = TOUTES.find(x => x.id === location.hash.slice(1));
     if (lien) ouvrir(lien);
@@ -362,7 +364,7 @@ fetch("pieces.json", { cache:"no-store" })
   .catch(() => { grid.textContent = "Les pièces n’ont pas pu être chargées."; });
 
 function ouvrir(p){
-  const vendu = p.statut === "vendu";
+  const vendu = estVendu(p);
   const lignes = [["Taille", p.taille], ["Mesures", p.mesures], ["Matière", p.matiere], ["Entretien", p.entretien]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   contenu.innerHTML = `<div>${carrousel(p, "main")}</div>

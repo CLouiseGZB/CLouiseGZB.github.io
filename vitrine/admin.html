@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <script>try{var t=localStorage.getItem("vitrine-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -101,6 +104,15 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
 
   <section>
     <h2 id="titre-form">Ajouter une pièce</h2>
+    <details style="margin:.25rem 0 .5rem"><summary>Check-list photos</summary>
+      <ul style="margin:.6rem 0 0 1.1rem;color:var(--muted);font-size:.9rem">
+        <li>Fond uni et clair (un mur, un drap)</li>
+        <li>Lumière naturelle près d’une fenêtre, sans flash</li>
+        <li>Photo 1 : la pièce entière, de face, bien droite</li>
+        <li>Photo 2 : un détail (finition, tissu, broderie)</li>
+        <li>Photo 3 : la pièce portée ou tenue</li>
+        <li>Même cadrage et même lumière pour toutes les pièces</li>
+      </ul></details>
     <label for="photos">Photos (appareil photo ou galerie). Cadrage automatique, retouchable avec <i class="fa-solid fa-crop-simple" aria-hidden="true"></i></label>
     <input id="photos" type="file" accept="image/*" multiple>
     <div class="apercu" id="photos-existantes"></div>
@@ -158,6 +170,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
 const $ = s => document.querySelector(s);
 const cfg = JSON.parse(localStorage.getItem("vitrine-admin") || "{}");
 let pieces = [];
+const estVendu = p => p.statut === "vendu";
 
 ["token", "owner", "repo", "dir"].forEach(k => { if (cfg[k]) $("#" + k).value = cfg[k]; });
 
@@ -244,7 +257,7 @@ function afficherListe(){
   if (!pieces.length) { liste.innerHTML = "<small>Aucune pièce pour l’instant.</small>"; return; }
   liste.innerHTML = "";
   pieces.forEach(p => {
-    const vendu = p.statut === "vendu";
+    const vendu = estVendu(p);
     const el = document.createElement("div"); el.className = "piece";
     const photo = p.photos && p.photos[0] ? `style="background-image:url('${p.photos[0]}')"` : "";
     el.innerHTML = `<div class="vignette" ${photo}></div>
@@ -438,7 +451,7 @@ function editer(p){
   edition = p.id; photosEd = [...(p.photos || [])]; majPhotosEd();
   CHAMPS_TEXTE.forEach(k => $("#" + k).value = p[k] || "");
   $("#favoris").value = p.favoris || 0; CFG.cat.lire(p).forEach(v => choix.cat.add(v)); CFG.mat.lire(p).forEach(v => choix.mat.add(v)); rendreChips("cat"); rendreChips("mat");
-  $("#statut-champ").value = p.statut || "disponible"; $("#nonrefait").checked = !!p.nonRefait;
+  $("#statut-champ").value = estVendu(p) ? "vendu" : "disponible"; $("#nonrefait").checked = !!p.nonRefait;
   $("#titre-form").textContent = `Modifier : ${p.nom}`; $("#ajouter").textContent = "Enregistrer les modifications"; $("#annuler").hidden = false;
   $("#titre-form").scrollIntoView({ behavior: "smooth" });
 }

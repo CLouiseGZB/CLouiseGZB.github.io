@@ -286,11 +286,6 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
    TES RÉGLAGES : modifie seulement cette partie
    ============================================================ */
 const INSTAGRAM = "clouisegzb";
-const GOATCOUNTER = ""; /* ton code GoatCounter, par exemple "clouisegzb" : laisse vide tant que tu n'as pas créé ton compte */
-if (GOATCOUNTER) {
-  const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.appendChild(s);
-}
 
 /* Questions fréquentes : modifie les textes ici (q = question, r = réponse) */
 const FAQ = [
@@ -518,5 +513,7 @@ document.getElementById("theme").addEventListener("click", () => {
   try { localStorage.setItem("vitrine-theme", n); } catch (e) {}
 });
 </script>
+<script data-goatcounter="https://clouisegzb.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

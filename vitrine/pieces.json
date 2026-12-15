@@ -236,6 +236,30 @@
       "photos": [
         "images/chouchou-vichy-noir-et-blanc-mxngznfl-mxngznfl-1.jpg"
       ]
+    },
+    {
+      "id": "cagoule-douce-motifs-fleurs-mxope99e",
+      "nom": "Cagoule douce motifs fleurs",
+      "prix": "35€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Lainage"
+      ],
+      "taille": "",
+      "mesures": "",
+      "matiere": "Sherpa, polaire",
+      "entretien": "Lavage : En machine à 30 °C max sur l'envers dans un filet (programme délicat, essorage doux). Évitez l'adoucissant ; sèche-linge déconseillé pour préserver le gonflant des fibres.   Séchage : À l'air libre, à l'abri des sources de chaleur directe. Repassage : Déconseillé (la chaleur abîme et aplatit les fibres polaires et bouclées).",
+      "vinted": "https://www.vinted.fr/items/11224224377-cagoule-faite-main-polaire-douce-motifs-fleurs-en-relief-bordeaux-camel",
+      "nonRefait": false,
+      "photos": [
+        "images/cagoule-douce-motifs-fleurs-mxope99e-mxope99e-1.jpg",
+        "images/cagoule-douce-motifs-fleurs-mxope99e-mxopedox-2.jpg",
+        "images/cagoule-douce-motifs-fleurs-mxope99e-mxopehud-3.jpg"
+      ]
     }
   ],
   "clientes": [

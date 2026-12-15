@@ -8,7 +8,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <script>try{var t=localStorage.getItem("vitrine-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <title>Admin · Vitrine CLouise</title>
 <style>
 :root{
@@ -80,11 +79,14 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
 .vignette-ed{display:grid;gap:.25rem;width:7rem}
 .vignette-ed img{width:7rem;aspect-ratio:4/5;object-fit:cover}
 .vignette-ed div{display:flex;gap:.2rem}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em;flex:none}
+.theme .ic{width:1.25rem;height:1.25rem}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol></svg>
 <button type="button" class="theme" id="theme" aria-label="Basculer entre mode clair et mode sombre">
-<i class="fa-solid fa-moon lune" aria-hidden="true"></i><i class="fa-solid fa-sun soleil" aria-hidden="true"></i>
+<svg class="ic lune" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic soleil" aria-hidden="true"><use href="#i-sun"/></svg>
 </button>
 <main>
   <h1>Ma vitrine</h1>
@@ -100,6 +102,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
     <label for="dir">Dossier de la vitrine</label>
     <input id="dir" value="vitrine">
     <button class="primary" id="enregistrer-reglages" type="button">Enregistrer et charger</button>
+    <button class="secondaire" id="migrer" type="button">Créer les miniatures des anciennes photos</button>
   </details>
 
   <section>
@@ -113,7 +116,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
         <li>Photo 3 : la pièce portée ou tenue</li>
         <li>Même cadrage et même lumière pour toutes les pièces</li>
       </ul></details>
-    <label for="photos">Photos (appareil photo ou galerie). Cadrage automatique, retouchable avec <i class="fa-solid fa-crop-simple" aria-hidden="true"></i></label>
+    <label for="photos">Photos (appareil photo ou galerie). Cadrage automatique, retouchable avec <svg class="ic" aria-hidden="true"><use href="#i-crop"/></svg></label>
     <input id="photos" type="file" accept="image/*" multiple>
     <div class="apercu" id="photos-existantes"></div>
     <div class="apercu" id="apercu"></div>
@@ -148,14 +151,14 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
   </section>
 
   <section>
-    <h2>Photos de clientes</h2>
-    <p style="font-size:.9rem;color:var(--muted)">Demande toujours l’accord de la cliente (par message) avant de publier sa photo.</p>
+    <h2>Retours clients</h2>
+    <p style="font-size:.9rem;color:var(--muted)">Demande toujours l’accord de la personne (par message) avant de publier sa photo.</p>
     <label for="cl-photo">Photo</label>
     <input id="cl-photo" type="file" accept="image/*">
     <div class="apercu" id="cl-apercu"></div>
     <label for="cl-legende">Légende (ex. Camille · sac baguette tartan)</label>
     <input id="cl-legende">
-    <label for="cl-texte">Petit mot de la cliente (optionnel)</label>
+    <label for="cl-texte">Petit mot du client (optionnel)</label>
     <textarea id="cl-texte" rows="3"></textarea>
     <button class="primary" id="cl-ajouter" type="button">Ajouter la photo</button>
     <button class="secondaire" id="cl-annuler" type="button" hidden>Annuler la modification</button>
@@ -169,8 +172,8 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
   <label for="ed-zoom">Zoom</label><input type="range" id="ed-zoom" min="1" max="3" step="0.01" value="1">
   <label for="ed-angle">Redresser</label><input type="range" id="ed-angle" min="-20" max="20" step="0.5" value="0">
   <div class="row" style="margin-top:.75rem">
-    <button type="button" id="ed-g"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 90°</button>
-    <button type="button" id="ed-d"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> 90°</button>
+    <button type="button" id="ed-g"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> 90°</button>
+    <button type="button" id="ed-d"><svg class="ic" aria-hidden="true"><use href="#i-rotate-cw"/></svg> 90°</button>
   </div>
   <div class="row" style="margin-top:.75rem">
     <button type="button" id="ed-annuler">Annuler</button>
@@ -280,11 +283,11 @@ function afficherListe(){
         <small>${(p.categories || [p.categorie]).filter(Boolean).join(", ") || "—"} · ${p.prix || ""} · <span class="${vendu ? "vendu-tag" : ""}">${vendu ? "Vendu" : "Disponible"}</span>${p.nonRefait ? " · rupture de stock" : ""}</small>
         <div class="actions">
           <label style="margin:0">♥ <input type="number" min="0" inputmode="numeric" value="${p.favoris || 0}" aria-label="Favoris"></label>
-          <button type="button" data-a="modifier"><i class="fa-solid fa-pen" aria-hidden="true"></i> Modifier</button>
+          <button type="button" data-a="modifier"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Modifier</button>
           <button type="button" data-a="statut">${vendu ? "Remettre dispo" : "Marquer vendu"}</button>
-          <button type="button" class="ordre" data-a="-1" aria-label="Monter"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
-          <button type="button" class="ordre" data-a="1" aria-label="Descendre"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
-          <button type="button" data-a="supprimer"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button>
+          <button type="button" class="ordre" data-a="-1" aria-label="Monter"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+          <button type="button" class="ordre" data-a="1" aria-label="Descendre"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+          <button type="button" data-a="supprimer"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Supprimer</button>
         </div></div>`;
     el.querySelector("input").addEventListener("change", ev =>
       agir(d => { d.pieces.find(x => x.id === p.id).favoris = Number(ev.target.value) || 0; }, `Favoris : ${p.nom}`, "Favoris mis à jour."));
@@ -393,6 +396,19 @@ function dessiner(ctx, guide){
     ctx.stroke(); ctx.shadowBlur = 0;
   }
 }
+async function miniature(blob){
+  const bmp = await createImageBitmap(blob);
+  const cv = document.createElement("canvas"); cv.width = 400; cv.height = 500;
+  const k = Math.max(400 / bmp.width, 500 / bmp.height), w = bmp.width * k, h = bmp.height * k;
+  cv.getContext("2d").drawImage(bmp, (400 - w) / 2, (500 - h) / 2, w, h);
+  return new Promise(res => cv.toBlob(res, "image/jpeg", 0.8));
+}
+const cheminMini = ch => ch.replace(/\.jpg$/i, "-m.jpg");
+async function envoyerPhoto(chemin, blob, nom){
+  const c = config();
+  await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: `Photo : ${nom}`, content: await enBase64(blob) }) });
+  await gh(`${c.dir}/${cheminMini(chemin)}`, { method: "PUT", body: JSON.stringify({ message: `Miniature : ${nom}`, content: await enBase64(await miniature(blob)) }) });
+}
 const enBlob = cv => new Promise(res => cv.toBlob(res, "image/jpeg", 0.85));
 const lireBitmap = blob => createImageBitmap(blob, { imageOrientation: "from-image" });
 function initED(bmp){ Object.assign(ED, { bmp, quart: 0, fin: 0, zoom: 1, ox: 0, oy: 0 }); }
@@ -435,10 +451,10 @@ function majPhotosEd(){
     const src = typeof p === "string" ? p : p.url;
     const w = document.createElement("div"); w.className = "vignette-ed";
     w.innerHTML = `<img src="${src}" alt="Photo ${i + 1}">
-      <div><button type="button" aria-label="Avancer"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-      <button type="button" aria-label="Recadrer"><i class="fa-solid fa-crop-simple" aria-hidden="true"></i></button>
-      <button type="button" aria-label="Reculer"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-      <button type="button" aria-label="Retirer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`;
+      <div><button type="button" aria-label="Avancer"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+      <button type="button" aria-label="Recadrer"><svg class="ic" aria-hidden="true"><use href="#i-crop"/></svg></button>
+      <button type="button" aria-label="Reculer"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <button type="button" aria-label="Retirer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>`;
     const [g, r, d, x] = w.querySelectorAll("button");
     const echanger = j => { if (j < 0 || j >= photosEd.length) return; [photosEd[i], photosEd[j]] = [photosEd[j], photosEd[i]]; majPhotosEd(); };
     g.addEventListener("click", () => echanger(i - 1));
@@ -492,7 +508,7 @@ $("#ajouter").addEventListener("click", async () => {
       if (typeof p === "string") { finales.push(p); continue; }
       dire(`Envoi de la photo ${i + 1}/${photosEd.length}…`);
       const chemin = `images/${id}-${Date.now().toString(36)}-${i + 1}.jpg`;
-      await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: `Photo : ${nom}`, content: await enBase64(p.blob) }) });
+      await envoyerPhoto(chemin, p.blob, nom);
       finales.push(chemin);
     }
     const piece = { id, nom, prix: $("#prix").value.trim(), statut: $("#statut-champ").value, favoris: Number($("#favoris").value) || 0,
@@ -532,13 +548,13 @@ function editerCl(c){
 $("#cl-annuler").addEventListener("click", reinitCl);
 function afficherClientes(){
   const z = $("#cl-liste"); z.innerHTML = "";
-  if (!clientes.length) { z.innerHTML = "<small>Aucune photo de cliente pour l’instant.</small>"; return; }
+  if (!clientes.length) { z.innerHTML = "<small>Aucun retour client pour l’instant.</small>"; return; }
   clientes.forEach(c => {
     const el = document.createElement("div"); el.className = "piece";
     el.innerHTML = `<div class="vignette" style="background-image:url('${c.photo}')"></div>
       <div><b></b><small></small><div class="actions">
-        <button type="button" data-a="modifier"><i class="fa-solid fa-pen" aria-hidden="true"></i> Modifier</button>
-        <button type="button" data-a="supprimer"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button></div></div>`;
+        <button type="button" data-a="modifier"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Modifier</button>
+        <button type="button" data-a="supprimer"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Supprimer</button></div></div>`;
     el.querySelector("b").textContent = c.legende || "Sans légende";
     el.querySelector("small").textContent = c.texte || "";
     el.querySelector('[data-a="modifier"]').addEventListener("click", () => editerCl(c));
@@ -562,7 +578,7 @@ $("#cl-ajouter").addEventListener("click", async () => {
     let chemin = null;
     if (clBlob) {
       chemin = `images/cliente-${Date.now().toString(36)}.jpg`; dire("Envoi de la photo…");
-      await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: "Photo cliente", content: await enBase64(clBlob) }) });
+      await envoyerPhoto(chemin, clBlob, "cliente");
     }
     const legende = $("#cl-legende").value.trim(), texte = $("#cl-texte").value.trim();
     dire("Enregistrement…");
@@ -575,6 +591,26 @@ $("#cl-ajouter").addEventListener("click", async () => {
     }, `${modif ? "Modification" : "Nouvelle"} photo cliente`);
     reinitCl();
     dire(modif ? "Modifié ! Visible sur le site dans quelques minutes." : "Photo ajoutée ! Visible sur le site dans quelques minutes.");
+  } catch (e) { dire(e.message, true); }
+  btn.disabled = false;
+});
+
+$("#migrer").addEventListener("click", async () => {
+  if (!config().token) return dire("Renseigne d’abord ton jeton.", true);
+  const btn = $("#migrer"); btn.disabled = true;
+  try {
+    const c = config(), { data } = await lirePieces();
+    const toutes = [...(data.pieces || []).flatMap(p => p.photos || []), ...(data.clientes || []).map(x => x.photo)]
+      .filter(s => typeof s === "string" && /\.jpg$/i.test(s));
+    let faites = 0;
+    for (let i = 0; i < toutes.length; i++) {
+      const s = toutes[i]; dire(`Miniatures : ${i + 1}/${toutes.length}…`);
+      try { await gh(`${c.dir}/${cheminMini(s)}`); continue; } catch (e) { if (e.status !== 404) throw e; }
+      const rep = await fetch(s, { cache: "reload" }); if (!rep.ok) continue;
+      await gh(`${c.dir}/${cheminMini(s)}`, { method: "PUT", body: JSON.stringify({ message: `Miniature : ${s}`, content: await enBase64(await miniature(await rep.blob())) }) });
+      faites++;
+    }
+    dire(faites ? `${faites} miniature(s) créée(s). Visibles sur le site dans quelques minutes.` : "Toutes les miniatures existent déjà.");
   } catch (e) { dire(e.message, true); }
   btn.disabled = false;
 });

@@ -21,7 +21,6 @@
 <script>try{var t=localStorage.getItem("vitrine-theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>CLouise · Couture & customisation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* Mêmes tokens que le portfolio */
@@ -153,8 +152,8 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .filtre-groupe summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
   font:500 .8rem/1.4 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .filtre-groupe summary::-webkit-details-marker{display:none}
-.filtre-groupe summary::after{content:"\f078";font:900 .7rem "Font Awesome 6 Free";transition:transform .2s}
-.filtre-groupe[open] summary::after{transform:rotate(180deg)}
+.filtre-groupe summary::after{content:"";width:.45rem;height:.45rem;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.filtre-groupe[open] summary::after{transform:rotate(-135deg)}
 .filtre-groupe .puces{margin-top:.6rem}
 .filtres .actif{border-left-color:var(--accent);background:var(--panel-hover)}
 @media (max-width:639px){
@@ -209,16 +208,20 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 #faq details{background:var(--panel);border-left:4px solid var(--accent)}
 #faq summary{list-style:none;cursor:pointer;padding:.9rem 1.1rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem;align-items:center}
 #faq summary::-webkit-details-marker{display:none}
-#faq summary::after{content:"\f078";font:900 .8rem "Font Awesome 6 Free";color:var(--accent);transition:transform .2s}
-#faq details[open] summary::after{transform:rotate(180deg)}
+#faq summary::after{content:"";width:.5rem;height:.5rem;flex:none;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+#faq details[open] summary::after{transform:rotate(-135deg)}
 #faq details p{padding:0 1.1rem 1rem;color:var(--muted)}
 .badge{display:inline-block;margin-left:.4rem;padding:.1rem .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red)}
 .fiche .btn.partager{margin-top:.6rem;width:100%;background:transparent;border:1px solid var(--accent);cursor:pointer;font-family:inherit}
+img.photo,img.main,.cliente img{height:auto}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em;flex:none}
+.theme .ic{width:1.25rem;height:1.25rem}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol></svg>
 <button type="button" class="theme" id="theme" aria-label="Basculer entre mode clair et mode sombre">
-<i class="fa-solid fa-moon lune" aria-hidden="true"></i><i class="fa-solid fa-sun soleil" aria-hidden="true"></i>
+<svg class="ic lune" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic soleil" aria-hidden="true"><use href="#i-sun"/></svg>
 </button>
 <header>
   <div class="wrap">
@@ -237,8 +240,8 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
     <h2>Pièces uniques</h2>
     <hr class="seam">
     <div class="vide" id="vide" hidden>
-      <p>Pas de nouvelle pièce pour le moment. Elles arrivent au fil de l’inspiration : suis-moi sur Instagram pour être prévenue dès qu’il y en a une.</p>
-      <a class="btn primary" href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a>
+      <p>Pas de nouvelle pièce pour le moment. Elles arrivent au fil de l’inspiration : suis-moi sur Instagram pour être au courant dès qu’il y en a une.</p>
+      <a class="btn primary" href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @clouisegzb</a>
     </div>
     <div class="filtres" id="filtres" role="group" aria-label="Filtrer les pièces"></div>
     <div class="grid" id="grid"></div>
@@ -272,7 +275,7 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   </section>
 </div>
 
-<dialog id="fiche"><button class="fermer" aria-label="Fermer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="fiche" id="fiche-contenu"></div></dialog>
+<dialog id="fiche"><button class="fermer" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="fiche" id="fiche-contenu"></div></dialog>
 
 <footer class="pied wrap">
   <hr class="seam">
@@ -281,7 +284,7 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
     <a href="#pieces">Pièces</a>
     <a href="#sur-mesure">Sur mesure</a>
     <a href="#infos">Infos pratiques</a>
-    <a href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @clouisegzb</a>
+    <a href="https://www.instagram.com/clouisegzb/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @clouisegzb</a>
   </nav>
 </footer>
 
@@ -329,15 +332,16 @@ const visuel = (src, cls, alt) => src
   ? `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy">`
   : `<div class="${cls}" role="img" aria-label="${alt}"></div>`;
 
-const carrousel = (p, cls) => {
+const mini = s => s.replace(/\.jpg$/i, "-m.jpg");
+const carrousel = (p, cls, petit = false, prio = false) => {
   const n = p.photos.length;
   if (n === 0) return visuel("", cls, p.nom);
   const imgs = p.photos.map((s, i) =>
-    `<img class="${cls}" src="${s}" alt="${p.nom}, photo ${i + 1} sur ${n}" loading="${i ? "lazy" : "eager"}">`).join("");
+    `<img class="${cls}" src="${petit ? mini(s) : s}" ${petit ? `width="400" height="500" onerror="this.onerror=null;this.src='${s}'"` : 'width="800" height="1000"'} alt="${p.nom}, photo ${i + 1} sur ${n}" loading="${i || !prio ? "lazy" : "eager"}" decoding="async">`).join("");
   if (n === 1) return imgs;
   return `<div class="carrousel"><div class="piste">${imgs}</div>
-    <button type="button" class="fleche prec" aria-label="Photo précédente"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <button type="button" class="fleche suiv" aria-label="Photo suivante"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="fleche prec" aria-label="Photo précédente"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <button type="button" class="fleche suiv" aria-label="Photo suivante"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
     <div class="points">${p.photos.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div></div>`;
 };
 function brancher(racine){
@@ -378,13 +382,13 @@ function construireFiltres(){
   const actifs = Object.values(F).filter(Boolean).length;
   const bouton = document.createElement("button"); bouton.type = "button";
   bouton.setAttribute("aria-expanded", PANNEAU_OUVERT);
-  bouton.innerHTML = `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtrer${actifs ? ` (${actifs})` : ""}`;
+  bouton.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg> Filtrer${actifs ? ` (${actifs})` : ""}`;
   bouton.addEventListener("click", () => { PANNEAU_OUVERT = !PANNEAU_OUVERT; construireFiltres(); });
   bouton.classList.toggle("actif", actifs > 0);
   zone.appendChild(bouton);
   GROUPES.forEach(([k]) => { if (!F[k]) return;
     const t = document.createElement("button"); t.type = "button"; t.className = "actif";
-    t.innerHTML = `${k === "taille" ? "Taille " : ""}${F[k]} <i class="fa-solid fa-xmark" aria-hidden="true"></i>`;
+    t.innerHTML = `${k === "taille" ? "Taille " : ""}${F[k]} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>`;
     t.setAttribute("aria-label", `Retirer le filtre ${F[k]}`);
     t.addEventListener("click", () => { F[k] = ""; construireFiltres(); filtrer(); });
     zone.appendChild(t);
@@ -408,7 +412,7 @@ function construireFiltres(){
   });
   if (actifs) {
     const rien = document.createElement("button"); rien.type = "button";
-    rien.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i> Tout effacer';
+    rien.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> Tout effacer';
     rien.addEventListener("click", () => { F.cat = F.mat = F.taille = ""; construireFiltres(); filtrer(); });
     panneau.appendChild(rien);
   }
@@ -421,12 +425,12 @@ const pp = parPage();
 const nb = Math.max(1, Math.ceil(triees.length / pp));
 PAGE = Math.min(PAGE, nb);
 triees.slice((PAGE - 1) * pp, PAGE * pp)
-  .forEach(p => {
+  .forEach((p, idx) => {
   const vendu = estVendu(p);
   const card = document.createElement("article");
   card.className = "piece" + (vendu ? " vendu" : "");
   card.tabIndex = 0;
-  card.innerHTML = `${carrousel(p, "photo")}
+  card.innerHTML = `${carrousel(p, "photo", true, idx < 2)}
     <div class="info">
       <h3>${p.nom}</h3>
       <p class="meta">${vendu ? "Vendu" : p.prix}${p.nonRefait ? '<span class="badge">Rupture de stock</span>' : ""}${p.taille ? ` · <span class="taille">Taille ${p.taille}</span>` : ""}</p>
@@ -448,8 +452,9 @@ function rendreClientes(){
   zone.innerHTML = ""; section.hidden = !CLIENTES.length;
   (CL_TOUT ? CLIENTES : CLIENTES.slice(0, CL_MAX)).forEach(c => {
     const f = document.createElement("figure"); f.className = "cliente";
-    const img = document.createElement("img"); img.src = c.photo; img.loading = "lazy";
-    img.alt = c.legende ? `Cliente portant : ${c.legende}` : "Photo d’une cliente";
+    const img = document.createElement("img"); img.src = mini(c.photo); img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
+    img.onerror = () => { img.onerror = null; img.src = c.photo; };
+    img.alt = c.legende ? `Retour client : ${c.legende}` : "Photo d’un retour client";
     const cap = document.createElement("figcaption");
     if (c.texte) { const q = document.createElement("p"); q.className = "mot"; q.textContent = `« ${c.texte} »`; q.title = c.texte; cap.appendChild(q); }
     if (c.legende) { const l = document.createElement("p"); l.className = "legende"; l.textContent = c.legende; cap.appendChild(l); }
@@ -469,13 +474,13 @@ function majPagination(nb){
     if (actif) b.setAttribute("aria-current", "page");
     b.addEventListener("click", () => aller(n)); nav.appendChild(b);
   };
-  bouton('<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>', PAGE - 1, { off: PAGE === 1, label: "Page précédente" });
+  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>', PAGE - 1, { off: PAGE === 1, label: "Page précédente" });
   const nums = [...new Set([1, PAGE - 1, PAGE, PAGE + 1, nb].filter(n => n >= 1 && n <= nb))].sort((a, b) => a - b);
   nums.forEach((n, i) => {
     if (i && n - nums[i - 1] > 1) nav.insertAdjacentHTML("beforeend", '<span aria-hidden="true">…</span>');
     bouton(String(n), n, { actif: n === PAGE, label: `Page ${n}` });
   });
-  bouton('<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>', PAGE + 1, { off: PAGE === nb, label: "Page suivante" });
+  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>', PAGE + 1, { off: PAGE === nb, label: "Page suivante" });
 }
 
 fetch("pieces.json", { cache:"no-store" })
@@ -500,7 +505,7 @@ function ouvrir(p){
       <dl>${lignes}</dl>
       ${p.nonRefait ? '<p class="meta" style="color:var(--red)">Modèle en rupture de stock</p>' : ""}
       ${cta(p)}
-      <button type="button" class="btn partager"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Partager cette pièce</button>
+      <button type="button" class="btn partager"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Partager cette pièce</button>
     </div>`;
   contenu.querySelector(".partager").addEventListener("click", ev => {
     const url = location.origin + location.pathname + "#" + p.id;

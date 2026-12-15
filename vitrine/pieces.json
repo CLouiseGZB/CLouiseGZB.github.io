@@ -260,6 +260,30 @@
         "images/cagoule-douce-motifs-fleurs-mxope99e-mxopedox-2.jpg",
         "images/cagoule-douce-motifs-fleurs-mxope99e-mxopehud-3.jpg"
       ]
+    },
+    {
+      "id": "headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul",
+      "nom": "Headband \"oreilles de lapin\" vichy noir et blanc",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 2,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Vichy"
+      ],
+      "taille": "",
+      "mesures": "",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) sans trempage prolongé, ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. ​Séchage : À l'air libre, à l'ombre. ​Repassage : Fer moyen à chaud (programme coton) avec vapeur, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/1097414549-headband-oreilles-de-lapin-motifs-vichy",
+      "nonRefait": false,
+      "photos": [
+        "images/headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul-mxopy8ul-1.jpg",
+        "images/headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul-mxopyfbx-2.jpg",
+        "images/headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul-mxopylf4-3.jpg"
+      ]
     }
   ],
   "clientes": [

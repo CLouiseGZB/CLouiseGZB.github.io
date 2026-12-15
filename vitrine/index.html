@@ -172,15 +172,35 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   .piece .btn.primary{white-space:nowrap}
 }
 .piece .btn:not(.primary){white-space:nowrap}
-.clientes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}
-@media (min-width:640px){.clientes{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
-@media (min-width:1000px){.clientes{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}}
-.cliente{margin:0;background:var(--panel);border-left:4px solid var(--accent);padding:.6rem}
-.cliente img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;outline:1px dashed var(--accent);outline-offset:-8px}
-.cliente figcaption{padding:.7rem .2rem .2rem;font-size:.95rem}
-.cliente .mot{font-style:italic;color:var(--muted);margin-bottom:.4rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:639px){.cliente{padding:.45rem}.cliente figcaption{font-size:.85rem}.cliente .legende{font-size:.7rem}}
-.cliente .legende{font-weight:500;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.piste-avis{display:flex;width:100%;max-width:100%;min-width:0;gap:.75rem;padding:.25rem .25rem .75rem;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:.25rem}
+.piste-avis::-webkit-scrollbar{display:none}
+.avis-slide{position:relative;flex:0 0 11rem;min-width:0;aspect-ratio:4/5;padding:0;border:0;background:var(--panel);cursor:pointer;scroll-snap-align:start;overflow:hidden;color:#fff;font:inherit}
+@media (min-width:640px){.avis-slide{flex-basis:13rem}.piste-avis{gap:1rem}}
+.avis-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.avis-legende{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .7rem .6rem;text-align:left;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;
+  background:linear-gradient(transparent,rgba(0,0,0,.72));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.avis-tout{background:var(--violet);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:1rem}
+.avis-tout strong{font:500 .85rem/1.3 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.avis-tout span{font-size:.85rem;opacity:.85}
+.avis-tout .ic{width:1.5rem;height:1.5rem}
+dialog#avis{position:fixed;inset:0;margin:auto;border:0;padding:0;
+  width:min(58rem,calc(100vw - 2rem));max-width:none;
+  max-height:min(90dvh,900px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg);color:var(--text);border-left:4px solid var(--accent)}
+dialog#avis::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
+#avis .contenu{padding:1.25rem;min-width:0}
+#avis h2{font-size:1.3rem;margin-bottom:1rem;padding-right:2.5rem}
+#avis .fermer{top:.75rem;right:.75rem}
+.avis-liste{display:grid;gap:.75rem}
+@media (min-width:760px){.avis-liste{grid-template-columns:1fr 1fr}}
+.avis-item{display:grid;grid-template-columns:minmax(5rem,6.5rem) minmax(0,1fr);gap:.9rem;align-items:start;
+  min-width:0;background:var(--panel);padding:.6rem}
+.avis-item > div{min-width:0;overflow-wrap:anywhere}
+.avis-item.vise{outline:2px solid var(--accent)}
+.avis-item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.avis-item .mot{font-style:italic;color:var(--muted);margin-bottom:.4rem;line-height:1.5}
+.avis-item .legende{font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .pied{padding:2.5rem 1.25rem 3.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem}
 .pied .seam{flex:0 0 100%;width:100%;margin:0 0 .5rem}
 .pied-marque{margin:0}
@@ -213,7 +233,7 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 #faq details p{padding:0 1.1rem 1rem;color:var(--muted)}
 .badge{display:inline-block;margin-left:.4rem;padding:.1rem .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red)}
 .fiche .btn.partager{margin-top:.6rem;width:100%;background:transparent;border:1px solid var(--accent);cursor:pointer;font-family:inherit}
-img.photo,img.main,.cliente img{height:auto}
+img.photo,img.main{height:auto}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em;flex:none}
 .theme .ic{width:1.25rem;height:1.25rem}
 </style>
@@ -251,8 +271,11 @@ img.photo,img.main,.cliente img{height:auto}
   <section id="clientes" hidden>
     <h2>Retours clients</h2>
     <hr class="seam">
-    <div class="clientes" id="clientes-liste"></div>
-    <button type="button" class="btn" id="clientes-plus" hidden style="max-width:22rem;margin:1.5rem auto 0;text-align:center"></button>
+    <div class="carrousel">
+      <div class="piste-avis" id="clientes-liste"></div>
+      <button type="button" class="fleche prec" id="avis-prec" aria-label="Retours précédents"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <button type="button" class="fleche suiv" id="avis-suiv" aria-label="Retours suivants"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+    </div>
   </section>
 
   <section class="surmesure" id="sur-mesure">
@@ -274,6 +297,11 @@ img.photo,img.main,.cliente img{height:auto}
     <div id="faq"></div>
   </section>
 </div>
+
+<dialog id="avis" aria-label="Retour client">
+  <button class="fermer" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="contenu" id="avis-contenu"></div>
+</dialog>
 
 <dialog id="fiche"><button class="fermer" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="fiche" id="fiche-contenu"></div></dialog>
 
@@ -445,25 +473,64 @@ majPagination(nb);
 }
 let PP = parPage();
 addEventListener("resize", () => { const n = parPage(); if (n !== PP) { PP = n; afficher(FILTREES); } });
-let CLIENTES = [], CL_TOUT = false; const CL_MAX = 8;
-function afficherClientes(liste){ CLIENTES = liste; CL_TOUT = false; rendreClientes(); }
+let CLIENTES = []; const CL_MAX = 8;
+function afficherClientes(liste){ CLIENTES = liste; rendreClientes(); }
 function rendreClientes(){
-  const section = document.getElementById("clientes"), zone = document.getElementById("clientes-liste"), plus = document.getElementById("clientes-plus");
+  const section = document.getElementById("clientes"), zone = document.getElementById("clientes-liste");
   zone.innerHTML = ""; section.hidden = !CLIENTES.length;
-  (CL_TOUT ? CLIENTES : CLIENTES.slice(0, CL_MAX)).forEach(c => {
-    const f = document.createElement("figure"); f.className = "cliente";
-    const img = document.createElement("img"); img.src = mini(c.photo); img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
+  CLIENTES.slice(0, CL_MAX).forEach((c, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "avis-slide";
+    b.setAttribute("aria-label", c.legende ? `Lire les avis, dont : ${c.legende}` : "Lire les avis");
+    const img = document.createElement("img"); img.src = mini(c.photo); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
     img.onerror = () => { img.onerror = null; img.src = c.photo; };
-    img.alt = c.legende ? `Retour client : ${c.legende}` : "Photo d’un retour client";
-    const cap = document.createElement("figcaption");
-    if (c.texte) { const q = document.createElement("p"); q.className = "mot"; q.textContent = `« ${c.texte} »`; q.title = c.texte; cap.appendChild(q); }
-    if (c.legende) { const l = document.createElement("p"); l.className = "legende"; l.textContent = c.legende; cap.appendChild(l); }
-    f.append(img, cap); zone.appendChild(f);
+    b.appendChild(img);
+    if (c.legende) { const l = document.createElement("span"); l.className = "avis-legende"; l.textContent = c.legende; b.appendChild(l); }
+    b.addEventListener("click", () => ouvrirAvis(i)); zone.appendChild(b);
   });
-  plus.hidden = CLIENTES.length <= CL_MAX;
-  plus.textContent = CL_TOUT ? "Voir moins" : `Voir toutes les photos (${CLIENTES.length})`;
+  if (CLIENTES.length > CL_MAX) {
+    const t = document.createElement("button"); t.type = "button"; t.className = "avis-slide avis-tout";
+    t.innerHTML = `<strong>Voir tous les avis</strong><span>${CLIENTES.length} retours</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>`;
+    t.addEventListener("click", () => ouvrirAvis()); zone.appendChild(t);
+  }
+  majFleches();
 }
-document.getElementById("clientes-plus").addEventListener("click", () => { CL_TOUT = !CL_TOUT; rendreClientes(); });
+function majFleches(){
+  const z = document.getElementById("clientes-liste"), ok = z.scrollWidth > z.clientWidth + 2;
+  document.getElementById("avis-prec").hidden = document.getElementById("avis-suiv").hidden = !ok;
+}
+addEventListener("resize", majFleches);
+document.getElementById("avis-suiv").addEventListener("click", () => {
+  const z = document.getElementById("clientes-liste");
+  if (z.scrollLeft + z.clientWidth >= z.scrollWidth - 4) z.scrollTo({ left: 0, behavior: "smooth" });
+  else z.scrollBy({ left: z.clientWidth * 0.8, behavior: "smooth" });
+});
+document.getElementById("avis-prec").addEventListener("click", () => {
+  const z = document.getElementById("clientes-liste");
+  if (z.scrollLeft <= 4) z.scrollTo({ left: z.scrollWidth, behavior: "smooth" });
+  else z.scrollBy({ left: -z.clientWidth * 0.8, behavior: "smooth" });
+});
+
+const dlgAvis = document.getElementById("avis");
+function ouvrirAvis(cible = null){
+  const zone = document.getElementById("avis-contenu"); zone.innerHTML = "";
+  const t = document.createElement("h2"); t.textContent = `Tous les avis (${CLIENTES.length})`; zone.appendChild(t);
+  const liste = document.createElement("div"); liste.className = "avis-liste";
+  CLIENTES.forEach(c => {
+    const it = document.createElement("article"); it.className = "avis-item";
+    const img = document.createElement("img"); img.src = mini(c.photo); img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
+    img.alt = c.legende ? `Retour client : ${c.legende}` : "Retour client";
+    img.onerror = () => { img.onerror = null; img.src = c.photo; };
+    const txt = document.createElement("div");
+    if (c.texte) { const p = document.createElement("p"); p.className = "mot"; p.textContent = `« ${c.texte} »`; txt.appendChild(p); }
+    if (c.legende) { const p = document.createElement("p"); p.className = "legende"; p.textContent = c.legende; txt.appendChild(p); }
+    it.append(img, txt); liste.appendChild(it);
+  });
+  zone.appendChild(liste);
+  if (!dlgAvis.open) dlgAvis.showModal();
+  if (cible !== null && liste.children[cible]) { liste.children[cible].classList.add("vise"); liste.children[cible].scrollIntoView({ block: "center" }); }
+}
+dlgAvis.querySelector(".fermer").addEventListener("click", () => dlgAvis.close());
+dlgAvis.addEventListener("click", ev => { if (ev.target === dlgAvis) dlgAvis.close(); });
 function majPagination(nb){
   const nav = document.getElementById("pagination"); nav.innerHTML = "";
   if (nb <= 1) return;

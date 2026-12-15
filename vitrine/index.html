@@ -173,11 +173,14 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   .piece .btn.primary{white-space:nowrap}
 }
 .piece .btn:not(.primary){white-space:nowrap}
-.clientes{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;scrollbar-width:thin}
-.cliente{flex:0 0 min(14rem,72%);scroll-snap-align:start;margin:0;background:var(--panel);border-left:4px solid var(--accent);padding:.6rem}
+.clientes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}
+@media (min-width:640px){.clientes{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
+@media (min-width:1000px){.clientes{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}}
+.cliente{margin:0;background:var(--panel);border-left:4px solid var(--accent);padding:.6rem}
 .cliente img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;outline:1px dashed var(--accent);outline-offset:-8px}
 .cliente figcaption{padding:.7rem .2rem .2rem;font-size:.95rem}
-.cliente .mot{font-style:italic;color:var(--muted);margin-bottom:.4rem}
+.cliente .mot{font-style:italic;color:var(--muted);margin-bottom:.4rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:639px){.cliente{padding:.45rem}.cliente figcaption{font-size:.85rem}.cliente .legende{font-size:.7rem}}
 .cliente .legende{font-weight:500;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 .pied{padding:2.5rem 1.25rem 3.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem}
 .pied .seam{flex:0 0 100%;width:100%;margin:0 0 .5rem}
@@ -243,9 +246,10 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
   </section>
 
   <section id="clientes" hidden>
-    <h2>Elles portent mes créations</h2>
+    <h2>Retours clients</h2>
     <hr class="seam">
     <div class="clientes" id="clientes-liste"></div>
+    <button type="button" class="btn" id="clientes-plus" hidden style="max-width:22rem;margin:1.5rem auto 0;text-align:center"></button>
   </section>
 
   <section class="surmesure" id="sur-mesure">
@@ -437,19 +441,24 @@ majPagination(nb);
 }
 let PP = parPage();
 addEventListener("resize", () => { const n = parPage(); if (n !== PP) { PP = n; afficher(FILTREES); } });
-function afficherClientes(liste){
-  const section = document.getElementById("clientes"), zone = document.getElementById("clientes-liste");
-  zone.innerHTML = ""; section.hidden = !liste.length;
-  liste.forEach(c => {
+let CLIENTES = [], CL_TOUT = false; const CL_MAX = 8;
+function afficherClientes(liste){ CLIENTES = liste; CL_TOUT = false; rendreClientes(); }
+function rendreClientes(){
+  const section = document.getElementById("clientes"), zone = document.getElementById("clientes-liste"), plus = document.getElementById("clientes-plus");
+  zone.innerHTML = ""; section.hidden = !CLIENTES.length;
+  (CL_TOUT ? CLIENTES : CLIENTES.slice(0, CL_MAX)).forEach(c => {
     const f = document.createElement("figure"); f.className = "cliente";
     const img = document.createElement("img"); img.src = c.photo; img.loading = "lazy";
     img.alt = c.legende ? `Cliente portant : ${c.legende}` : "Photo d’une cliente";
     const cap = document.createElement("figcaption");
-    if (c.texte) { const q = document.createElement("p"); q.className = "mot"; q.textContent = `« ${c.texte} »`; cap.appendChild(q); }
+    if (c.texte) { const q = document.createElement("p"); q.className = "mot"; q.textContent = `« ${c.texte} »`; q.title = c.texte; cap.appendChild(q); }
     if (c.legende) { const l = document.createElement("p"); l.className = "legende"; l.textContent = c.legende; cap.appendChild(l); }
     f.append(img, cap); zone.appendChild(f);
   });
+  plus.hidden = CLIENTES.length <= CL_MAX;
+  plus.textContent = CL_TOUT ? "Voir moins" : `Voir toutes les photos (${CLIENTES.length})`;
 }
+document.getElementById("clientes-plus").addEventListener("click", () => { CL_TOUT = !CL_TOUT; rendreClientes(); });
 function majPagination(nb){
   const nav = document.getElementById("pagination"); nav.innerHTML = "";
   if (nb <= 1) return;

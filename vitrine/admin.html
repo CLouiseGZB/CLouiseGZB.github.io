@@ -158,6 +158,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
     <label for="cl-texte">Petit mot de la cliente (optionnel)</label>
     <textarea id="cl-texte" rows="3"></textarea>
     <button class="primary" id="cl-ajouter" type="button">Ajouter la photo</button>
+    <button class="secondaire" id="cl-annuler" type="button" hidden>Annuler la modification</button>
     <div id="cl-liste" style="margin-top:1rem"></div>
   </section>
 
@@ -510,16 +511,38 @@ $("#ajouter").addEventListener("click", async () => {
 });
 
 /* ---------- Photos de clientes ---------- */
+let clEdition = null;
+function reinitCl(){
+  clEdition = null; clBlob = null; $("#cl-apercu").innerHTML = "";
+  $("#cl-legende").value = ""; $("#cl-texte").value = "";
+  $("#cl-ajouter").textContent = "Ajouter la photo"; $("#cl-annuler").hidden = true;
+}
+const apercuCl = src => {
+  $("#cl-apercu").innerHTML = "";
+  const i = document.createElement("img"); i.src = src; i.alt = "Aperçu";
+  i.style.cssText = "width:6rem;aspect-ratio:4/5;object-fit:cover"; $("#cl-apercu").appendChild(i);
+};
+function editerCl(c){
+  reinitCl(); clEdition = c.id;
+  $("#cl-legende").value = c.legende || ""; $("#cl-texte").value = c.texte || "";
+  apercuCl(c.photo);
+  $("#cl-ajouter").textContent = "Enregistrer les modifications"; $("#cl-annuler").hidden = false;
+  $("#cl-legende").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#cl-annuler").addEventListener("click", reinitCl);
 function afficherClientes(){
   const z = $("#cl-liste"); z.innerHTML = "";
   if (!clientes.length) { z.innerHTML = "<small>Aucune photo de cliente pour l’instant.</small>"; return; }
   clientes.forEach(c => {
     const el = document.createElement("div"); el.className = "piece";
     el.innerHTML = `<div class="vignette" style="background-image:url('${c.photo}')"></div>
-      <div><b></b><small></small><div class="actions"><button type="button"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button></div></div>`;
+      <div><b></b><small></small><div class="actions">
+        <button type="button" data-a="modifier"><i class="fa-solid fa-pen" aria-hidden="true"></i> Modifier</button>
+        <button type="button" data-a="supprimer"><i class="fa-solid fa-trash" aria-hidden="true"></i> Supprimer</button></div></div>`;
     el.querySelector("b").textContent = c.legende || "Sans légende";
     el.querySelector("small").textContent = c.texte || "";
-    el.querySelector("button").addEventListener("click", () => {
+    el.querySelector('[data-a="modifier"]').addEventListener("click", () => editerCl(c));
+    el.querySelector('[data-a="supprimer"]').addEventListener("click", () => {
       if (!confirm("Supprimer cette photo ?")) return;
       agir(d => { d.clientes = (d.clientes || []).filter(x => x.id !== c.id); }, "Suppression photo cliente", "Photo supprimée.");
     });
@@ -528,23 +551,30 @@ function afficherClientes(){
 }
 $("#cl-photo").addEventListener("change", async ev => {
   const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
-  await ouvrirEditeur(f, blob => {
-    clBlob = blob; $("#cl-apercu").innerHTML = "";
-    const i = document.createElement("img"); i.src = URL.createObjectURL(blob); i.alt = "Aperçu";
-    i.style.cssText = "width:6rem;aspect-ratio:4/5;object-fit:cover"; $("#cl-apercu").appendChild(i);
-  });
+  await ouvrirEditeur(f, blob => { clBlob = blob; apercuCl(URL.createObjectURL(blob)); });
 });
 $("#cl-ajouter").addEventListener("click", async () => {
-  if (!clBlob) return dire("Choisis d’abord une photo.", true);
+  if (!clEdition && !clBlob) return dire("Choisis d’abord une photo.", true);
   if (!config().token) return dire("Renseigne d’abord ton jeton dans les réglages.", true);
   const btn = $("#cl-ajouter"); btn.disabled = true;
   try {
-    const c = config(), id = `cliente-${Date.now().toString(36)}`, chemin = `images/${id}.jpg`;
-    dire("Envoi de la photo…");
-    await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: "Photo cliente", content: await enBase64(clBlob) }) });
-    await modifier(d => { d.clientes = d.clientes || []; d.clientes.push({ id, photo: chemin, legende: $("#cl-legende").value.trim(), texte: $("#cl-texte").value.trim() }); }, "Nouvelle photo cliente");
-    clBlob = null; $("#cl-apercu").innerHTML = ""; $("#cl-legende").value = ""; $("#cl-texte").value = "";
-    dire("Photo ajoutée ! Visible sur le site dans quelques minutes.");
+    const c = config(), modif = !!clEdition, id = clEdition || `cliente-${Date.now().toString(36)}`;
+    let chemin = null;
+    if (clBlob) {
+      chemin = `images/cliente-${Date.now().toString(36)}.jpg`; dire("Envoi de la photo…");
+      await gh(`${c.dir}/${chemin}`, { method: "PUT", body: JSON.stringify({ message: "Photo cliente", content: await enBase64(clBlob) }) });
+    }
+    const legende = $("#cl-legende").value.trim(), texte = $("#cl-texte").value.trim();
+    dire("Enregistrement…");
+    await modifier(d => {
+      d.clientes = d.clientes || [];
+      const i = d.clientes.findIndex(x => x.id === id);
+      const nv = { ...(i >= 0 ? d.clientes[i] : { id }), legende, texte };
+      if (chemin) nv.photo = chemin;
+      if (i >= 0) d.clientes[i] = nv; else d.clientes.push(nv);
+    }, `${modif ? "Modification" : "Nouvelle"} photo cliente`);
+    reinitCl();
+    dire(modif ? "Modifié ! Visible sur le site dans quelques minutes." : "Photo ajoutée ! Visible sur le site dans quelques minutes.");
   } catch (e) { dire(e.message, true); }
   btn.disabled = false;
 });

@@ -340,6 +340,12 @@
       "photo": "images/cliente-mxnzgztc.jpg",
       "legende": "Audrey - Robe patineuse customiser madras",
       "texte": "Commande d'une robe pour un mariage avec du madras."
+    },
+    {
+      "id": "cliente-mxnzjuvs",
+      "photo": "images/cliente-mxnzjuvs.jpg",
+      "legende": "Audrey - Body customisé avec de la fourrure",
+      "texte": "Je voulais une tenue mémorable pour fêter mon anniversaire et comme d'habitude tu as répondu présente !"
     }
   ]
 }

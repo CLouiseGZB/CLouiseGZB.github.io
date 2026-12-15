@@ -284,6 +284,30 @@
         "images/headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul-mxopyfbx-2.jpg",
         "images/headband-oreilles-de-lapin-vichy-noir-et-blanc-mxopy8ul-mxopylf4-3.jpg"
       ]
+    },
+    {
+      "id": "headband-noue-en-wax-mxoq792k",
+      "nom": "Headband \"noué\" en wax",
+      "prix": "5€",
+      "statut": "disponible",
+      "favoris": 0,
+      "categories": [
+        "Chapeaux & accessoires"
+      ],
+      "matieres": [
+        "Wax"
+      ],
+      "taille": "",
+      "mesures": "",
+      "matiere": "100% coton",
+      "entretien": "Lavage : À la main à l'eau froide/tiède (30 °C max) sans trempage prolongé, ou en machine dans un filet (programme délicat, essorage doux). Sèche-linge déconseillé pour préserver l'élastique et l'éclat des couleurs. Séchage : À l'air libre, à l'ombre. Repassage : Fer moyen à chaud (programme coton) avec vapeur, sans écraser l'élastique.",
+      "vinted": "https://www.vinted.fr/items/11224577024-headband-noue-en-wax",
+      "nonRefait": false,
+      "photos": [
+        "images/headband-noue-en-wax-mxoq792k-mxoq792k-1.jpg",
+        "images/headband-noue-en-wax-mxoq792k-mxoq7f3w-2.jpg",
+        "images/headband-noue-en-wax-mxoq792k-mxoq7l3d-3.jpg"
+      ]
     }
   ],
   "clientes": [

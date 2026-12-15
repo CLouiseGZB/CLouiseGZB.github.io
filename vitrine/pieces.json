@@ -237,5 +237,151 @@
         "images/chouchou-vichy-noir-et-blanc-mxngznfl-mxngznfl-1.jpg"
       ]
     }
+  ],
+  "clientes": [
+    {
+      "id": "cliente-mxnw26dp",
+      "photo": "images/cliente-mxnw26dp.jpg",
+      "legende": "Annia - Manique en madras",
+      "texte": "Merci fini le système D !"
+    },
+    {
+      "id": "cliente-mxnw86a0",
+      "photo": "images/cliente-mxnw86a0.jpg",
+      "legende": "Satorius - Bermuda en wax",
+      "texte": "Bon travail !"
+    },
+    {
+      "id": "cliente-mxnwag3k",
+      "photo": "images/cliente-mxnwag3k.jpg",
+      "legende": "Gérémy - Short en wax",
+      "texte": "Parfait !"
+    },
+    {
+      "id": "cliente-mxnwljya",
+      "photo": "images/cliente-mxnwljya.jpg",
+      "legende": "Christina - Tote bag pop art afro",
+      "texte": "Trop contente il me sera bien pratique !"
+    },
+    {
+      "id": "cliente-mxnwvd36",
+      "photo": "images/cliente-mxnwvd36.jpg",
+      "legende": "Chocokrispi - Tote bag pop art afro",
+      "texte": "Je suis ravie!! :-) Le tissus d'ameublement du Tote Bag est vraiment superbe!! Bravo à vous pour cette idée!"
+    },
+    {
+      "id": "cliente-mxnx384z",
+      "photo": "images/cliente-mxnx384z.jpg",
+      "legende": "Lauran - Sac baguette patchwork en jean",
+      "texte": "Incroyable, j'en avais besoin pour un shooting il correspond parfaitement au thème !"
+    },
+    {
+      "id": "cliente-mxnxak2e",
+      "photo": "images/cliente-mxnxak2e.jpg",
+      "legende": "Satorius - Étui à lunettes",
+      "texte": "Bon travail !"
+    },
+    {
+      "id": "cliente-mxnxoszq",
+      "photo": "images/cliente-mxnxoszq.jpg",
+      "legende": "Annia - Ensemble top bustier et jupe froncée en wax",
+      "texte": "Quand j'ai vu ton modèle j'ai dis direct que je voulais le même !"
+    },
+    {
+      "id": "cliente-mxnxxu6o",
+      "photo": "images/cliente-mxnxxu6o.jpg",
+      "legende": "Manon - Tote bag en wax rose",
+      "texte": "Trop contente, merci Louisiane !"
+    },
+    {
+      "id": "cliente-mxny2c5s",
+      "photo": "images/cliente-mxny2c5s.jpg",
+      "legende": "Audrey - Body bustier en broderie anglaise",
+      "texte": "Trop beau !"
+    },
+    {
+      "id": "cliente-mxny80uy",
+      "photo": "images/cliente-mxny80uy.jpg",
+      "legende": "Jessica - Robe cache coeur en wax pailleté",
+      "texte": "Commande pour un mariage pour un cours laps de temps très bien exécuté !"
+    },
+    {
+      "id": "cliente-mxnyhw77",
+      "photo": "images/cliente-mxnyhw77.jpg",
+      "legende": "Leplongeur - Trousse à compartiments",
+      "texte": "J'avais comme demande d'avoir plusieurs rangement que je puisse déplacer en même temps mais détachable si besoin, Louisiane a su répondre à ma problématique !"
+    },
+    {
+      "id": "cliente-mxnyoaok",
+      "photo": "images/cliente-mxnyoaok.jpg",
+      "legende": "Stef - Sac à dos motif militaire",
+      "texte": "Super !"
+    },
+    {
+      "id": "cliente-mxnz4nzi",
+      "photo": "images/cliente-mxnz4nzi.jpg",
+      "legende": "Elena - Robe harnais bordeaux",
+      "texte": "Elle est magnifique, la matière est lourde ce qui l'a rends agréable et j'adore l'effet soutien gorge que tu as fais, ça soutient le dos et c'est stylé !"
+    },
+    {
+      "id": "cliente-mxnzaeps",
+      "photo": "images/cliente-mxnzaeps.jpg",
+      "legende": "Audrey - Robe dentelle customisée madras",
+      "texte": "Il me fallait absolument une robe d'urgence pour aller à une cérémonie et tu as répondu à toutes mes attentes !"
+    },
+    {
+      "id": "cliente-mxnze00p",
+      "photo": "images/cliente-mxnze00p.jpg",
+      "legende": "Leplongeur - trousse à compartiments V2",
+      "texte": "J'étais très satisfait de la première version que j'ai demandé une V2 pour des points d'amélioration pour le long terme !"
+    },
+    {
+      "id": "cliente-mxnzgztc",
+      "photo": "images/cliente-mxnzgztc.jpg",
+      "legende": "Audrey - Robe patineuse customisée madras",
+      "texte": "Commande d'une robe pour un mariage avec du madras."
+    },
+    {
+      "id": "cliente-mxnzjuvs",
+      "photo": "images/cliente-mxnzjuvs.jpg",
+      "legende": "Audrey - Body customisé avec de la fourrure",
+      "texte": "Je voulais une tenue mémorable pour fêter mon anniversaire et comme d'habitude tu as répondu présente !"
+    },
+    {
+      "id": "cliente-mxnztjxl",
+      "photo": "images/cliente-mxnztjxl.jpg",
+      "legende": "Valérie - Bobs en wax",
+      "texte": "Il me fallait des bons suffisamment grand pour quand j'ai des coiffures volumineuses et je les ai eus !"
+    },
+    {
+      "id": "cliente-mxnzxi9t",
+      "photo": "images/cliente-mxnzxi9t.jpg",
+      "legende": "Marie-Paule - Sac porte bouteille double en wax",
+      "texte": "Génial c'est super pratique !"
+    },
+    {
+      "id": "cliente-mxo06qgl",
+      "photo": "images/cliente-mxo06qgl.jpg",
+      "legende": "Morgane - Cagoule en lainage fleurie",
+      "texte": "J'adore ça tient bien chaud et les fleurs sont trop mignonnes !"
+    },
+    {
+      "id": "cliente-mxo08yzm",
+      "photo": "images/cliente-mxo08yzm.jpg",
+      "legende": "Victoria - Robe bébé en madras",
+      "texte": "J'ai commandé une robe en madras pour une journée spéciale à la crèche, ma fille était trop mignonne dedans !"
+    },
+    {
+      "id": "cliente-mxo0d5ep",
+      "photo": "images/cliente-mxo0d5ep.jpg",
+      "legende": "Lynette - Sac noué inspiration japonaise en velours",
+      "texte": "Il me fallait absolument un sac assorti à mais chaussures mais impossible à trouver, heureusement je suis tombée sur l'annonce de Louisiane. Ce sac est parfait !"
+    },
+    {
+      "id": "cliente-mxo0kyac",
+      "photo": "images/cliente-mxo0kyac.jpg",
+      "legende": "Dominique - Sac à pain",
+      "texte": "C'est du très bon travail excellent !"
+    }
   ]
 }

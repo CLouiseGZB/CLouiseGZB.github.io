@@ -114,7 +114,8 @@ footer a{border-bottom:1px solid var(--accent)}
 .taille{text-transform:none;letter-spacing:0;font-size:.95rem}
 
 /* Fiche produit */
-dialog{border:0;padding:0;max-width:min(60rem,94vw);width:100%;background:var(--bg);color:var(--text);border-left:4px solid var(--accent)}
+dialog{margin:auto;border:0;padding:0;max-width:min(60rem,94vw);width:100%;background:var(--bg);color:var(--text);border-left:4px solid var(--accent)}
+.fiche .btn{text-align:center}
 dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .fiche{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;padding:1.5rem}
 @media (max-width:700px){.fiche{grid-template-columns:1fr}}
@@ -126,7 +127,9 @@ dialog::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .fiche .prix{font-size:1.3rem;font-weight:500;margin:.4rem 0 1.25rem}
 .fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;margin-bottom:1.5rem}
 .fiche dt{font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.2rem}
-.fermer{position:absolute;top:.5rem;right:.75rem;background:none;border:0;font-size:1.3rem;color:var(--text);cursor:pointer;line-height:1}
+.fermer{position:sticky;top:.5rem;z-index:3;display:grid;place-items:center;width:2.5rem;height:2.5rem;margin:.5rem .5rem -3rem auto;padding:0;
+  background:var(--panel-hover);border:1px solid var(--accent);font-size:1.3rem;color:var(--text);cursor:pointer;line-height:1}
+.fiche h3{padding-right:2.5rem}
 
 /* Carrousel photos */
 .carrousel{position:relative}
@@ -191,7 +194,6 @@ dialog#avis{position:fixed;inset:0;margin:auto;border:0;padding:0;
 dialog#avis::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 #avis .contenu{padding:1.25rem;min-width:0}
 #avis h2{font-size:1.3rem;margin-bottom:1rem;padding-right:2.5rem}
-#avis .fermer{top:.75rem;right:.75rem}
 .avis-liste{display:grid;gap:.75rem}
 @media (min-width:760px){.avis-liste{grid-template-columns:1fr 1fr}}
 .avis-item{display:grid;grid-template-columns:minmax(5rem,6.5rem) minmax(0,1fr);gap:.9rem;align-items:start;
@@ -511,11 +513,16 @@ document.getElementById("avis-prec").addEventListener("click", () => {
 });
 
 const dlgAvis = document.getElementById("avis");
+const AVIS_PAR_PAGE = 6;
 function ouvrirAvis(cible = null){
+  rendreAvis(cible === null ? 1 : Math.floor(cible / AVIS_PAR_PAGE) + 1, cible);
+}
+function rendreAvis(page, cible = null){
   const zone = document.getElementById("avis-contenu"); zone.innerHTML = "";
   const t = document.createElement("h2"); t.textContent = `Tous les avis (${CLIENTES.length})`; zone.appendChild(t);
   const liste = document.createElement("div"); liste.className = "avis-liste";
-  CLIENTES.forEach(c => {
+  const debut = (page - 1) * AVIS_PAR_PAGE;
+  CLIENTES.slice(debut, debut + AVIS_PAR_PAGE).forEach(c => {
     const it = document.createElement("article"); it.className = "avis-item";
     const img = document.createElement("img"); img.src = mini(c.photo); img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
     img.alt = c.legende ? `Retour client : ${c.legende}` : "Retour client";
@@ -526,28 +533,35 @@ function ouvrirAvis(cible = null){
     it.append(img, txt); liste.appendChild(it);
   });
   zone.appendChild(liste);
+  const nav = document.createElement("nav"); nav.className = "pagination"; nav.setAttribute("aria-label", "Pagination des avis");
+  zone.appendChild(nav);
+  paginer(nav, page, Math.ceil(CLIENTES.length / AVIS_PAR_PAGE), n => rendreAvis(n));
   if (!dlgAvis.open) dlgAvis.showModal();
-  if (cible !== null && liste.children[cible]) { liste.children[cible].classList.add("vise"); liste.children[cible].scrollIntoView({ block: "center" }); }
+  dlgAvis.scrollTop = 0;
+  const vise = cible === null ? null : liste.children[cible - debut];
+  if (vise) { vise.classList.add("vise"); vise.scrollIntoView({ block: "center" }); }
 }
 dlgAvis.querySelector(".fermer").addEventListener("click", () => dlgAvis.close());
 dlgAvis.addEventListener("click", ev => { if (ev.target === dlgAvis) dlgAvis.close(); });
 function majPagination(nb){
-  const nav = document.getElementById("pagination"); nav.innerHTML = "";
+  paginer(document.getElementById("pagination"), PAGE, nb, n => { PAGE = n; afficher(FILTREES); document.getElementById("pieces").scrollIntoView({ behavior: "smooth" }); });
+}
+function paginer(nav, page, nb, aller){
+  nav.innerHTML = "";
   if (nb <= 1) return;
-  const aller = n => { PAGE = n; afficher(FILTREES); document.getElementById("pieces").scrollIntoView({ behavior: "smooth" }); };
   const bouton = (html, n, { actif = false, off = false, label = "" } = {}) => {
     const b = document.createElement("button"); b.type = "button"; b.innerHTML = html; b.disabled = off;
     if (label) b.setAttribute("aria-label", label);
     if (actif) b.setAttribute("aria-current", "page");
     b.addEventListener("click", () => aller(n)); nav.appendChild(b);
   };
-  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>', PAGE - 1, { off: PAGE === 1, label: "Page précédente" });
-  const nums = [...new Set([1, PAGE - 1, PAGE, PAGE + 1, nb].filter(n => n >= 1 && n <= nb))].sort((a, b) => a - b);
+  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>', page - 1, { off: page === 1, label: "Page précédente" });
+  const nums = [...new Set([1, page - 1, page, page + 1, nb].filter(n => n >= 1 && n <= nb))].sort((a, b) => a - b);
   nums.forEach((n, i) => {
     if (i && n - nums[i - 1] > 1) nav.insertAdjacentHTML("beforeend", '<span aria-hidden="true">…</span>');
-    bouton(String(n), n, { actif: n === PAGE, label: `Page ${n}` });
+    bouton(String(n), n, { actif: n === page, label: `Page ${n}` });
   });
-  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>', PAGE + 1, { off: PAGE === nb, label: "Page suivante" });
+  bouton('<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>', page + 1, { off: page === nb, label: "Page suivante" });
 }
 
 fetch("pieces.json", { cache:"no-store" })
@@ -582,6 +596,7 @@ function ouvrir(p){
   history.replaceState(null, "", "#" + p.id);
   brancher(contenu);
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 dialog.querySelector(".fermer").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => history.replaceState(null, "", location.pathname));

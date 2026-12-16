@@ -241,6 +241,14 @@ dialog#avis::backdrop{background:rgba(26,26,46,.6);backdrop-filter:blur(3px)}
 .badge{display:inline-block;margin-left:.4rem;padding:.1rem .5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--red);color:var(--red)}
 .fiche .btn.partager{margin-top:.6rem;width:100%;background:transparent;border:1px solid var(--accent);cursor:pointer;font-family:inherit}
 img.photo,img.main{height:auto}
+/* Photo agrandie et encart zoomé */
+.fiche .main{cursor:zoom-in}
+dialog#loupe{width:fit-content;max-width:96vw;max-height:96vh;overflow:hidden;border:0}
+#loupe .vue{position:relative}
+#loupe .grande{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;cursor:crosshair;touch-action:none}
+#loupe .encart{position:absolute;top:.5rem;width:45%;aspect-ratio:1;border:2px solid var(--accent);background-color:#fff;background-repeat:no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none}
+#loupe .fermer{position:absolute;top:auto;bottom:.5rem;right:.5rem;margin:0}
+#loupe .aide{text-align:center;font-size:.85rem;padding:.4rem 3.5rem;min-height:3.5rem}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em;flex:none}
 .theme .ic{width:1.25rem;height:1.25rem}
 </style>
@@ -317,6 +325,7 @@ img.photo,img.main{height:auto}
   <div class="contenu" id="avis-contenu"></div>
 </dialog>
 
+<dialog id="loupe" aria-label="Photo agrandie"><div class="vue"><img class="grande" alt=""><div class="encart" hidden></div></div><p class="aide">Survole ou fais glisser ton doigt sur la photo pour voir les détails</p><button class="fermer" aria-label="Fermer la photo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></dialog>
 <dialog id="fiche"><button class="fermer" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="fiche" id="fiche-contenu"></div></dialog>
 
 <footer class="pied wrap">
@@ -607,9 +616,36 @@ function ouvrir(p){
   });
   history.replaceState(null, "", "#" + p.id);
   brancher(contenu);
+  contenu.querySelectorAll("img.main").forEach(i => { i.tabIndex = 0; });
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+const loupe = document.getElementById("loupe");
+const grande = loupe.querySelector(".grande"), encart = loupe.querySelector(".encart");
+const ZOOM = 2.5;
+function agrandir(img){
+  grande.src = img.src; grande.alt = img.alt; encart.hidden = true;
+  loupe.showModal();
+}
+function detailler(e){
+  const r = grande.getBoundingClientRect();
+  const x = Math.min(Math.max(e.clientX - r.left, 0), r.width), y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+  encart.hidden = false;
+  // l'encart se place du côté opposé au pointeur pour ne pas cacher la zone observée
+  encart.style.left = x < r.width / 2 ? "auto" : ".5rem";
+  encart.style.right = x < r.width / 2 ? ".5rem" : "auto";
+  const t = encart.clientWidth;
+  encart.style.backgroundImage = `url("${grande.src}")`;
+  encart.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
+  encart.style.backgroundPosition = `${t / 2 - x * ZOOM}px ${t / 2 - y * ZOOM}px`;
+}
+grande.addEventListener("pointermove", detailler);
+grande.addEventListener("pointerdown", detailler);
+grande.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") encart.hidden = true; });
+loupe.querySelector(".fermer").addEventListener("click", () => loupe.close());
+loupe.addEventListener("click", ev => { if (ev.target === loupe) loupe.close(); });
+contenu.addEventListener("click", ev => { if (ev.target.matches("img.main")) agrandir(ev.target); });
+contenu.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("img.main")) agrandir(ev.target); });
 dialog.querySelector(".fermer").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => history.replaceState(null, "", location.pathname));
 dialog.addEventListener("click", ev => { if (ev.target === dialog) dialog.close(); });

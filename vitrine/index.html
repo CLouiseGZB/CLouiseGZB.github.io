@@ -244,6 +244,8 @@ img.photo,img.main{height:auto}
 /* Photo agrandie et encart zoomé */
 .fiche .main{cursor:zoom-in}
 dialog#loupe{width:fit-content;max-width:96vw;max-height:96vh;overflow:hidden;border:0}
+.avis-item{cursor:pointer}
+.fiche .mot{margin:1rem 0 1.5rem;font-size:1.15rem}
 #loupe .vue{position:relative}
 #loupe .grande{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;cursor:crosshair;touch-action:none}
 #loupe .encart{position:absolute;top:.5rem;width:45%;aspect-ratio:1;border:2px solid var(--accent);background-color:#fff;background-repeat:no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none}
@@ -503,12 +505,12 @@ function rendreClientes(){
   zone.innerHTML = ""; section.hidden = !CLIENTES.length;
   CLIENTES.slice(0, CL_MAX).forEach((c, i) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "avis-slide";
-    b.setAttribute("aria-label", c.legende ? `Lire les avis, dont : ${c.legende}` : "Lire les avis");
+    b.setAttribute("aria-label", c.legende ? `Voir le retour : ${c.legende}` : "Voir le retour");
     const img = document.createElement("img"); img.src = mini(c.photo); img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 500;
     img.onerror = () => { img.onerror = null; img.src = c.photo; };
     b.appendChild(img);
     if (c.legende) { const l = document.createElement("span"); l.className = "avis-legende"; l.textContent = c.legende; b.appendChild(l); }
-    b.addEventListener("click", () => ouvrirAvis(i)); zone.appendChild(b);
+    b.addEventListener("click", () => ouvrirRetour(c)); zone.appendChild(b);
   });
   if (CLIENTES.length > CL_MAX) {
     const t = document.createElement("button"); t.type = "button"; t.className = "avis-slide avis-tout";
@@ -552,6 +554,9 @@ function rendreAvis(page, cible = null){
     if (c.texte) { const p = document.createElement("p"); p.className = "mot"; p.textContent = `« ${c.texte} »`; txt.appendChild(p); }
     if (c.legende) { const p = document.createElement("p"); p.className = "legende"; p.textContent = c.legende; txt.appendChild(p); }
     it.append(img, txt); liste.appendChild(it);
+    it.tabIndex = 0; it.setAttribute("role", "button");
+    it.addEventListener("click", () => ouvrirRetour(c));
+    it.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirRetour(c); } });
   });
   zone.appendChild(liste);
   const nav = document.createElement("nav"); nav.className = "pagination"; nav.setAttribute("aria-label", "Pagination des avis");
@@ -564,6 +569,14 @@ function rendreAvis(page, cible = null){
 }
 dlgAvis.querySelector(".fermer").addEventListener("click", () => dlgAvis.close());
 dlgAvis.addEventListener("click", ev => { if (ev.target === dlgAvis) dlgAvis.close(); });
+// Fiche d'un retour client : même fenêtre que les articles, avec le zoom
+function ouvrirRetour(c){
+  contenu.innerHTML = `<div><img class="main" width="800" height="1000" tabindex="0"></div><div><h3></h3><p class="mot"></p><a class="btn" href="commande.html">Commander sur mesure</a></div>`;
+  const img = contenu.querySelector("img"); img.src = c.photo; img.alt = c.legende ? `Retour client : ${c.legende}` : "Retour client";
+  contenu.querySelector("h3").textContent = c.legende || "Retour client";
+  contenu.querySelector(".mot").textContent = c.texte ? `« ${c.texte} »` : "";
+  dialog.showModal(); dialog.scrollTop = 0;
+}
 function majPagination(nb){
   paginer(document.getElementById("pagination"), PAGE, nb, n => { PAGE = n; afficher(FILTREES); document.getElementById("pieces").scrollIntoView({ behavior: "smooth" }); });
 }

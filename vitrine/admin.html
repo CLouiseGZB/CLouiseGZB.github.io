@@ -171,7 +171,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
 
 <dialog id="editeur" aria-label="Recadrer la photo">
   <h2>Recadrer la photo</h2>
-  <canvas id="ed-canvas" width="800" height="1000"></canvas>
+  <canvas id="ed-canvas" width="1600" height="2000"></canvas>
   <p style="font-size:.85rem;color:var(--muted);margin-top:.4rem">Fais glisser la photo pour la placer. Le cadre est exactement celui de la vignette, et la grille t'aide à redresser.</p>
   <label for="ed-zoom">Zoom</label><input type="range" id="ed-zoom" min="0.3" max="3" step="0.01" value="1">
   <label for="ed-angle">Redresser</label><input type="range" id="ed-angle" min="-20" max="20" step="0.5" value="0">
@@ -264,7 +264,7 @@ async function modifier(fn, message){
 /* ---------- Photos ---------- */
 async function reduire(fichier){
   const bmp = await createImageBitmap(fichier, { imageOrientation: "from-image" });
-  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
   const cv = document.createElement("canvas");
   cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
   cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
@@ -393,7 +393,7 @@ let edition = null, photosEd = [];
 const CHAMPS_TEXTE = ["nom", "prix", "taille", "mesures", "matiere", "entretien", "vinted"];
 
 /* ---------- Éditeur de cadrage (cadre 4:5 = vignette de la vitrine) ---------- */
-const FW = 800, FH = 1000;
+const FW = 1600, FH = 2000;
 const ED = { bmp: null, quart: 0, fin: 0, zoom: 1, ox: 0, oy: 0, ok: null };
 function geom(){
   const th = (ED.quart * 90 + ED.fin) * Math.PI / 180, c = Math.abs(Math.cos(th)), sn = Math.abs(Math.sin(th));
@@ -413,7 +413,7 @@ function dessiner(ctx, guide){
   ctx.save(); ctx.translate(FW / 2 + ED.ox, FH / 2 + ED.oy); ctx.rotate(g.th); ctx.scale(g.s, g.s);
   ctx.drawImage(ED.bmp, -g.w / 2, -g.h / 2); ctx.restore();
   if (guide) {
-    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 2;
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 2;
     ctx.beginPath();
     for (let i = 1; i < 3; i++) { ctx.moveTo(FW * i / 3, 0); ctx.lineTo(FW * i / 3, FH); ctx.moveTo(0, FH * i / 3); ctx.lineTo(FW, FH * i / 3); }
     ctx.stroke(); ctx.shadowBlur = 0;

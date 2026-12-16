@@ -103,6 +103,11 @@ h2{font:400 1.9rem/1.2 "Trajan Pro",Cinzel,serif;letter-spacing:.2rem;text-trans
 .surmesure dt{font-weight:500;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:.2rem}
 .surmesure .btn{max-width:22rem}
 
+.tarifs{list-style:none;padding:0}
+.tarifs li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(83,33,106,.3);padding:.15rem 0}
+.tarifs b{font-weight:500;white-space:nowrap}
+.surmesure small{display:block;color:var(--muted);margin-top:.4rem}
+@media (max-width:520px){.surmesure dl{grid-template-columns:1fr}}
 footer{padding:2.5rem 0 3.5rem;color:var(--muted);font-size:.9rem;letter-spacing:.03em}
 footer a{border-bottom:1px solid var(--accent)}
 
@@ -287,10 +292,17 @@ img.photo,img.main{height:auto}
     <dl>
       <dt>Échange</dt><dd>Tes envies, tes mesures, le choix du tissu</dd>
       <dt>Délai</dt><dd>2 à 4 semaines selon la pièce</dd>
-      <dt>Tarif</dt><dd>À partir de 60 €, devis selon le projet</dd>
+      <dt>Tarifs</dt><dd><ul class="tarifs">
+        <li><span>Chouchou, headband</span><b>dès 5 €</b></li>
+        <li><span>Pochette</span><b>dès 10 €</b></li>
+        <li><span>Customisation d’un vêtement</span><b>dès 15 €</b></li>
+        <li><span>Sac, chapeau, cagoule</span><b>dès 35 €</b></li>
+        <li><span>Haut, jupe</span><b>dès 45 €</b></li>
+        <li><span>Robe, pantalon, veste</span><b>dès 75 €</b></li>
+      </ul><small>Prix minimum indicatifs, devis selon le projet.</small></dd>
       <dt>Acompte</dt><dd>Demandé si je fournis le tissu, pour lancer l’achat. Il n’est plus remboursable une fois le tissu acheté.</dd>
     </dl>
-    <a class="btn primary" id="dm-bottom" href="#">Écris-moi sur Instagram</a>
+    <a class="btn primary" id="dm-bottom" href="#">Écris-moi</a>
   </section>
 
   <section id="infos">

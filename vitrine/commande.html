@@ -44,7 +44,7 @@ fieldset{border:0;background:var(--panel);border-left:4px solid var(--accent);pa
 legend{float:left;width:100%;font:500 .85rem/1.4 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
 legend + *{clear:both}
 label{display:block;font-size:.9rem;color:var(--muted);margin:.8rem 0 .2rem}
-input[type=text],input[type=date],input[type=number],textarea{width:100%;padding:.7rem;font:inherit;color:var(--text);background:var(--field);border:1px solid rgba(83,33,106,.35);border-radius:0}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],textarea{width:100%;padding:.7rem;font:inherit;color:var(--text);background:var(--field);border:1px solid rgba(83,33,106,.35);border-radius:0}
 textarea{min-height:6rem}
 :focus-visible{outline:none;box-shadow:0 0 0 4px rgba(83,33,106,.38)}
 .choix{display:grid;gap:.5rem}
@@ -72,7 +72,7 @@ pre{white-space:pre-wrap;font:400 .95rem/1.6 Roboto,sans-serif;background:var(--
   <a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Retour à la vitrine</a>
   <h1>Demande sur mesure</h1>
   <hr class="seam">
-  <p class="intro">Raconte-moi ton projet. Le formulaire prépare un message prêt à m’envoyer sur Instagram, et je te réponds avec un devis.</p>
+  <p class="intro">Raconte-moi ton projet. Remplis le formulaire, et je te réponds avec un devis.</p>
 
   <form id="form" novalidate>
     <fieldset>
@@ -112,25 +112,38 @@ pre{white-space:pre-wrap;font:400 .95rem/1.6 Roboto,sans-serif;background:var(--
     <fieldset>
       <legend>À propos de toi</legend>
       <label for="prenom">Prénom</label><input type="text" id="prenom" autocomplete="given-name">
-      <label for="insta">Ton compte Instagram (optionnel)</label><input type="text" id="insta" placeholder="@toncompte">
+      <p style="font-size:.9rem;color:var(--muted)">Pour te répondre, indique au moins un moyen de te joindre.</p>
+      <label for="email">E-mail</label><input type="email" id="email" autocomplete="email">
+      <label for="tel">Téléphone ou WhatsApp</label><input type="tel" id="tel" autocomplete="tel">
+      <label for="insta">Ton compte Instagram</label><input type="text" id="insta" placeholder="@toncompte">
       <label for="date">Pour quand ? (optionnel)</label><input type="date" id="date">
       <label for="budget">Budget approximatif (optionnel)</label><input type="text" id="budget" placeholder="Ex. 100 €">
     </fieldset>
-    <button class="btn" type="submit">Préparer mon message</button>
+    <button class="btn" type="submit">Vérifier ma demande</button>
   </form>
 
   <section id="resultat" hidden aria-live="polite">
     <h1 style="font-size:1.4rem">Ton message</h1>
     <pre id="message"></pre>
-    <button class="btn" id="envoyer" type="button">Copier et ouvrir Instagram</button>
-    <button class="btn sec" id="copier" type="button">Copier seulement</button>
-    <p class="intro" style="margin-top:1rem">Colle le message dans la conversation Instagram et ajoute tes photos d’inspiration. Je reviens vers toi avec un devis.</p>
+    <button class="btn" id="direct" type="button" hidden>Envoyer ma demande</button>
+    <p class="note" id="etat" role="status" hidden></p>
+    <div id="autres">
+      <p class="intro" style="margin-top:1.5rem">Autres moyens de me contacter :</p>
+      <a class="btn sec" id="whatsapp" target="_blank" rel="noopener" hidden>Envoyer par WhatsApp</a>
+      <a class="btn sec" id="mail" hidden>Envoyer par e-mail</a>
+      <button class="btn sec" id="envoyer" type="button">Copier et ouvrir Instagram</button>
+      <button class="btn sec" id="copier" type="button">Copier le message</button>
+    </div>
+    <button class="btn sec" id="retour" type="button">Modifier ma demande</button>
   </section>
 </main>
 
 <script>
 /* ===== TES RÉGLAGES ===== */
 const INSTAGRAM = "clouisegzb";
+const CLE_WEB3FORMS = "a8b20bb2-14ce-429f-a67b-65251e48628c"; // clé reçue par e-mail sur web3forms.com : active le bouton « Envoyer ma demande »
+const EMAIL = "";         // adresse affichée aux visiteurs, ex. "contact@exemple.fr" (vide = bouton masqué)
+const WHATSAPP = "";      // format international sans + ni espaces, ex. "33612345678" (vide = bouton masqué)
 const ACOMPTE_INFO = "Quand c’est moi qui fournis le tissu, un acompte est demandé pour lancer l’achat. Son montant est précisé dans le devis, et il n’est plus remboursable une fois le tissu acheté.";
 /* ========================= */
 
@@ -155,6 +168,8 @@ let texte = "";
 $("#form").addEventListener("submit", ev => {
   ev.preventDefault();
   if (!val("type")) { alert("Choisis d’abord le type de pièce (vêtement ou sac / accessoire)."); return; }
+  if (!["#email", "#tel", "#insta"].some(s => $(s).value.trim())) { alert("Indique un e-mail, un numéro ou un compte Instagram pour que je puisse te répondre."); return; }
+  if (!$("#email").checkValidity()) { alert("L’adresse e-mail semble incomplète."); return; }
   const l = [`Bonjour, je voudrais une création sur mesure${$("#prenom").value ? ` (${$("#prenom").value})` : ""}.`, "", `Type : ${val("type")}`];
   if ($("#projet").value.trim()) l.push(`Idée : ${$("#projet").value.trim()}`);
   if ($("#inspiration").value.trim()) l.push(`Inspiration : ${$("#inspiration").value.trim()}`);
@@ -171,10 +186,32 @@ $("#form").addEventListener("submit", ev => {
   if ($("#date").value) l.push(`Pour le : ${new Date($("#date").value).toLocaleDateString("fr-FR")}`);
   if ($("#budget").value.trim()) l.push(`Budget : ${$("#budget").value.trim()}`);
   if ($("#insta").value.trim()) l.push(`Mon Instagram : ${$("#insta").value.trim()}`);
+  if ($("#email").value.trim()) l.push(`Mon e-mail : ${$("#email").value.trim()}`);
+  if ($("#tel").value.trim()) l.push(`Mon numéro : ${$("#tel").value.trim()}`);
   texte = l.join("\n");
+  $("#whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
+  $("#mail").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Demande sur mesure")}&body=${encodeURIComponent(texte)}`;
+  $("#etat").hidden = true; $("#direct").disabled = false;
   $("#message").textContent = texte;
   $("#form").hidden = true; $("#resultat").hidden = false;
   $("#resultat").scrollIntoView({ behavior: "smooth" });
+});
+$("#direct").hidden = !CLE_WEB3FORMS;
+$("#whatsapp").hidden = !WHATSAPP;
+$("#mail").hidden = !EMAIL;
+$("#retour").addEventListener("click", () => { $("#resultat").hidden = true; $("#form").hidden = false; });
+$("#direct").addEventListener("click", async () => {
+  const b = $("#direct"), etat = $("#etat");
+  b.disabled = true; etat.hidden = false; etat.textContent = "Envoi en cours…";
+  try {
+    const corps = { access_key: CLE_WEB3FORMS, subject: "Demande sur mesure", from_name: $("#prenom").value.trim() || "Vitrine CLouise", message: texte };
+    if ($("#email").value.trim()) corps.email = $("#email").value.trim();
+    const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) });
+    if (!(await r.json()).success) throw new Error();
+    etat.textContent = "Ta demande est envoyée ✓ Je te réponds avec un devis.";
+  } catch (e) {
+    b.disabled = false; etat.textContent = "L’envoi n’a pas fonctionné. Réessaie, ou utilise un autre moyen de contact ci-dessous.";
+  }
 });
 const copier = () => navigator.clipboard.writeText(texte).catch(() => {});
 $("#copier").addEventListener("click", async () => { await copier(); $("#copier").textContent = "Message copié ✓"; });

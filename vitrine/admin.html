@@ -173,7 +173,7 @@ dialog#editeur::backdrop{background:rgba(26,26,46,.65)}
   <h2>Recadrer la photo</h2>
   <canvas id="ed-canvas" width="800" height="1000"></canvas>
   <p style="font-size:.85rem;color:var(--muted);margin-top:.4rem">Fais glisser la photo pour la placer. Le cadre est exactement celui de la vignette, et la grille t'aide à redresser.</p>
-  <label for="ed-zoom">Zoom</label><input type="range" id="ed-zoom" min="1" max="3" step="0.01" value="1">
+  <label for="ed-zoom">Zoom</label><input type="range" id="ed-zoom" min="0.3" max="3" step="0.01" value="1">
   <label for="ed-angle">Redresser</label><input type="range" id="ed-angle" min="-20" max="20" step="0.5" value="0">
   <div class="row" style="margin-top:.75rem">
     <button type="button" id="ed-g"><svg class="ic" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> 90°</button>
@@ -403,7 +403,7 @@ function geom(){
 function borner(){
   const g = geom(), c = Math.cos(-g.th), sn = Math.sin(-g.th);
   let ux = ED.ox * c - ED.oy * sn, uy = ED.ox * sn + ED.oy * c;
-  const mx = Math.max(0, g.s * g.w / 2 - g.bw / 2), my = Math.max(0, g.s * g.h / 2 - g.bh / 2);
+  const mx = Math.abs(g.s * g.w - g.bw) / 2, my = Math.abs(g.s * g.h - g.bh) / 2;
   ux = Math.min(mx, Math.max(-mx, ux)); uy = Math.min(my, Math.max(-my, uy));
   ED.ox = ux * Math.cos(g.th) - uy * Math.sin(g.th); ED.oy = ux * Math.sin(g.th) + uy * Math.cos(g.th);
 }
